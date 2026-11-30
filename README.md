@@ -69,7 +69,11 @@ $$
 
 The squared transfer contains the signed cross term $2\mathrm{Re}(\widehat G_f\overline{\widehat G_c})$. For the ideal reference at $\gamma=0.55$, $b=0.225$ and $z=100$, the frozen and collective contributions are 0.07330 and 0.12604. Their cross contribution of 0.03163 brings the full rate to 0.23097. [Supplement Eq. (37)](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.1.0.tex#L1891) · [Independent component calculation](scripts/check_effective_cumulant.py)
 
-The operational diagnostic varies the slow reassessment-rate floor at fixed local coefficients. A sustained near-constant rate requires the measured slope $\partial\log V_{\mathrm{EFT}}/\partial\log\Delta$ to stay near one across a lag interval. Inferring a state-conditioned pricing coefficient still requires a clock and a pricing-measure projection. [Figure 4](#figure-4-operational-lag-and-rate-floor) · [Measured intervals](outputs/v2/effective-cumulant-windows.csv)
+The operational diagnostic varies the slow reassessment-rate floor at fixed local coefficients. A sustained near-constant rate requires the measured slope $\partial\log V_{\mathrm{EFT}}/\partial\log\Delta$ to stay near one across a lag interval. Inferring a state-conditioned pricing coefficient still requires a clock and a pricing-measure projection. [Measured intervals](outputs/v2/effective-cumulant-windows.csv)
+
+[![Figure 4. Heat map of the effective second-cumulant rate across operational lag and rate floor](figures/v2/effective-cumulant-heatmap.png)](figures/v2/effective-cumulant-heatmap.pdf)
+
+**Figure 4. Response-balance diagnostic, $\Xi_{\mathrm{EFT}}/\Xi_*$.** Colour gives the full common-input variance rate relative to the ideal balanced rate of 0.16. Each white segment marks consecutive lag intervals with variance slope between 0.9 and 1.1 for at least one decade at that positive floor. At $r=10^{-6}$ the qualifying interval extends from $z=501$ to approximately 200,000. By $r=5.62\times10^{-5}$ no sampled decade qualifies. [Original 3D surface and contours](figures/v2/effective-second-cumulant.pdf) · [Python](scripts/run_effective_cumulant_surface.py) · [Grid values](outputs/v2/effective-cumulant-surface.csv) · [Zero-floor reference](outputs/v2/effective-cumulant-ideal.csv)
 
 ### 4. What this means for the local-volatility surface
 
@@ -90,12 +94,6 @@ Both pairs show the **frozen** boundary at a prescribed operational resolution. 
 [![Figure 3. Candidate EFT volatility on the shared axes](figures/v2/structural/readme-combined-structural-eft-pair-v1.png)](figures/v2/structural/mpl-surface3d-combined-structural-eft-v3.pdf)
 
 **Figure 3. Candidate EFT volatility, $\sigma_{\mathrm{EFT}}^{\mathrm{cand}}(m,T)$.** The height is the square root of the full common-input increment variance rate multiplied by the activity clock. Figure 3 uses the combined high-<i>z</i> state profile from Figure 1 and fixes the dimensionless slow-rate floor at $r=10^{-6}$. All three panels use the same axes, volatility units and colour limits. This is a prescribed projection for comparison. [Python](scripts/render_shared_structural_surfaces.py) · [Plotted values](outputs/v2/eft-projected-volatility.csv)
-
-## Figure 4. Operational lag and rate floor
-
-[![Effective Second-Cumulant Surface and contours across operational lag and the slow reassessment-rate floor](figures/v2/effective-second-cumulant.png)](figures/v2/effective-second-cumulant.pdf)
-
-**Figure 4. Normalized operational variance rate, $\Xi_{\mathrm{EFT}}/\Xi_*$.** The surface and contours use a common reference rate of 0.16. For γ = 0.55 and b = 0.225, the near-constant-rate interval extends from z = 501 to about 200,000 at r = 10⁻⁶. By r = 5.62 × 10⁻⁵, the slope no longer stays between 0.9 and 1.1 for a full decade on the sampled grid. The zero-floor reference is evaluated separately. [Python source](scripts/run_effective_cumulant_surface.py) · [Surface data](outputs/v2/effective-cumulant-surface.csv) · [Measured intervals](outputs/v2/effective-cumulant-windows.csv) · [Ideal reference](outputs/v2/effective-cumulant-ideal.csv)
 
 ## Current situation: v2.1.0 candidate
 

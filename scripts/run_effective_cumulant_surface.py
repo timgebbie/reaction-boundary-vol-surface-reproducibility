@@ -119,6 +119,7 @@ def main():
     save_table('effective-cumulant-windows.csv', ('r','z_start','z_end'), windows)
     print('Maximum relative full-rate change on tail refinement:',ref_error)
     plot(np.asarray(heights))
+    plot_heatmap(np.asarray(heights), windows)
 
 
 def plot(height):
@@ -155,6 +156,32 @@ def plot(height):
     contour.set_position([.595,.15,.38,.74])
     for ext in ('pdf','png'):
         fig.savefig(ROOT/'figures/v2'/f'effective-second-cumulant.{ext}',dpi=220,bbox_inches='tight')
+    plt.close(fig)
+
+
+def plot_heatmap(height, windows):
+    """Plot the full rate and the sustained slope intervals at each sampled floor."""
+    plt = STYLE.plt
+    fig, ax = plt.subplots(figsize=(7.4, 4.7), layout="constrained")
+    ax.set(xscale="log", yscale="log")
+    def log_edges(axis):
+        step = np.sqrt(axis[1]/axis[0])
+        return np.r_[axis/step, axis[-1]*step]
+    image = ax.pcolormesh(log_edges(Z), log_edges(FLOORS), height, shading="flat",
+                          cmap="viridis", norm=LogNorm(height.min(),height.max()), rasterized=True)
+    for r, start, end in windows:
+        if r > 0 and start != "":
+            ax.plot([start,end], [r,r], color="white", lw=1.2, solid_capstyle="butt")
+    ax.plot([],[],color="white",label="Sustained slope window at sampled floor")
+    legend = ax.legend(loc="upper left",fontsize=8,facecolor="#333333",framealpha=.9)
+    for text in legend.get_texts():
+        text.set_color("white")
+    ax.set(xlim=(Z[0],Z[-1]), ylim=(log_edges(FLOORS)[0],log_edges(FLOORS)[-1]),
+           xlabel=r"Operational lag $z=\nu_u\Delta$", ylabel=r"Rate floor $r=\lambda_{\min}/\nu_u$",
+           title="Effective second cumulant and response balance")
+    fig.colorbar(image,ax=ax,pad=.025).set_label(r"Normalized variance rate $\Xi_{\rm EFT}/\Xi_*$")
+    for ext in ("png","pdf"):
+        fig.savefig(ROOT/"figures/v2"/f"effective-cumulant-heatmap.{ext}",dpi=220)
     plt.close(fig)
 
 
