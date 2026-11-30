@@ -51,10 +51,10 @@ def rule(periods):
     return x, (half*weights).ravel()*inc*(2/np.pi)
 
 
-def row(r, periods):
+def row(r, periods, lags=Z):
     x, weights = rule(periods)
     result = []
-    for z in Z:
+    for z in lags:
         w = x/z
         frozen = np.sqrt(np.pi)/np.sqrt(1+1j*w)
         moving = K/(1j*w*(1+G*memory(w,r)))

@@ -15,7 +15,7 @@ def compose(regime, surface_dir, output_dir):
         canvas.paste(template.crop((0, 0, template.width, 82)))
 
     for panel, left in [("surface3d", 30), ("contour-lines", 947)]:
-        directory = surface_dir if panel == "surface3d" else FIGURES
+        directory = surface_dir if panel == "surface3d" or regime == "eft" else FIGURES
         path = directory / f"mpl-{panel}-combined-structural-{regime}-v3.png"
         with Image.open(path) as source:
             height = 760

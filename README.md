@@ -20,7 +20,7 @@ This repository is a quantitative-finance reproducibility bundle. Its purpose is
 
 ## The physics
 
-### From the structural surfaces to the frozen variance (v1.0.0–v1.1.0)
+### 1. From the structural surfaces to the frozen variance (v1.0.0–v1.1.0)
 
 The first calculation asks how liquidity slope, forcing intensity and resilience shape the projected surface. For the stationary frozen boundary let $`V_\Delta`$ be the variance of a log-price increment over an operational lag $`\Delta`$. The variance per unit operational time has the separated-scale form
 
@@ -34,11 +34,9 @@ The dimensionless lag $`z=\nu\Delta`$ compares the observation interval $`\Delta
 
 A state-conditioned local-pricing coefficient requires additional information even when the stationary variance is known. The accepted W01 calculation checks the finite-cutoff result in both time and frequency. [Supplement §3, including the finite-cutoff comparison](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.tex#L155)
 
-### From a frozen zero to a translating root (v1.2.0)
-
 When the deposition profile follows the observed zero, the auxiliary field admits translated profiles $`\Phi_{\ast}(x-q)`$. Their tangent $`\psi=-\Phi_{\ast}'`$ is a neutral mode. The transverse spectrum lies at or below $`-\nu`$. For initial data on this family and forcing aligned with $`\psi`$, the observed root is exactly $`y=q`$. A shape perturbation with zero spectral phase can still move the observed zero. This distinction determines which coordinate must be measured in later variance tests. [Supplement §10, translating profile and observed zero](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.tex#L611)
 
-### Order-flow persistence and the Bouchaud balance
+### 2. Order-flow persistence and the Bouchaud balance
 
 For signed order flow with covariance proportional to $`h^{-\gamma}`$, the variance of the **accumulated order flow** grows as $`\Delta^{2-\gamma}`$. The flow is superdiffusive. The frozen boundary filters that same input through its diffusive liquidity field: its **price-increment variance** grows only as $`\Delta^{1-\gamma}`$ between the microscopic cutoff and the resilience time, and ultimately saturates. A translating boundary has a neutral mode on which displacement can accumulate. Delayed liquidity reassessment determines how much of the order-flow persistence survives in that mode.
 
@@ -56,7 +54,7 @@ If the displacement response decays approximately as $`G_{\mathrm{eff}}(\Delta)\
 
 v1.3.0 measures the causal transfer and the error from eliminating fast reassessment rates. v1.4.0 independently estimates the input exponent $`\gamma`$. v1.5.0 measures the aligned actual-root increment variance $`V_y(\Delta)`$, and a positive, approximately constant $`V_y(\Delta)/\Delta`$ on the same prespecified interval. Off-match rates, a finite slow-rate floor and non-aligned forcing test the limits of the construction. The feedback spectrum is prescribed in this construction. v1.6.0 measures the transverse contribution in a specified linearised field. The v1.7.0 calculation observes the nonlinear zero directly. Section 16 follows the same nonlinear paths under finer spatial and temporal resolution. The paths converge to the stated displacement tolerance, while each tested nonlinear case retains lags outside the variance-slope band. The EFT project takes up the kinetic origin of the reassessment spectrum. [Supplement §§11–16](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.tex#L685)
 
-### From response balance to the effective second cumulant
+### 3. From response balance to the effective second cumulant
 
 The balance exponent selects a candidate collective response. **Equation (37)** asks what variance rate a boundary increment inherits if the same primary signed flow drives both the frozen and collective responses. At fixed coefficients and operational lag $\Delta$, write $\widehat G_{\mathrm{EFT}}=\widehat G_f+\widehat G_c$. With the two-sided angular-frequency spectrum $S_m$, the second cumulant per unit operational lag is
 
@@ -69,31 +67,35 @@ $$
 S_m(\omega) d\omega .
 $$
 
-The squared transfer contains the signed cross term $2\mathrm{Re}(\widehat G_f\overline{\widehat G_c})$. For the ideal reference at $\gamma=0.55$, $b=0.225$ and $z=100$, the frozen and collective contributions are 0.07330 and 0.12604. Their cross contribution of 0.03163 brings the full rate to 0.23097. [Supplement Eq. (37)](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.1.0.tex#L1862) · [Independent component calculation](scripts/check_effective_cumulant.py)
+The squared transfer contains the signed cross term $2\mathrm{Re}(\widehat G_f\overline{\widehat G_c})$. For the ideal reference at $\gamma=0.55$, $b=0.225$ and $z=100$, the frozen and collective contributions are 0.07330 and 0.12604. Their cross contribution of 0.03163 brings the full rate to 0.23097. [Supplement Eq. (37)](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.1.0.tex#L1891) · [Independent component calculation](scripts/check_effective_cumulant.py)
 
-The third surface varies the slow reassessment-rate floor at fixed local coefficients. A sustained near-constant rate requires the measured slope $\partial\log V_{\mathrm{EFT}}/\partial\log\Delta$ to stay near one across a lag interval. Inferring a state-conditioned pricing coefficient still requires a clock and a pricing-measure projection. [Third surface](#third-surface-effective-second-cumulant) · [Measured intervals](outputs/v2/effective-cumulant-windows.csv)
+The operational diagnostic varies the slow reassessment-rate floor at fixed local coefficients. A sustained near-constant rate requires the measured slope $\partial\log V_{\mathrm{EFT}}/\partial\log\Delta$ to stay near one across a lag interval. Inferring a state-conditioned pricing coefficient still requires a clock and a pricing-measure projection. [Figure 4](#figure-4-operational-lag-and-rate-floor) · [Measured intervals](outputs/v2/effective-cumulant-windows.csv)
 
-### What this means for the local-volatility surface
+### 4. What this means for the local-volatility surface
 
 The near-constant ratio $`V_y(\Delta)/\Delta`$ gives an operational variance scale for the aligned moving zero over the measured decade. The two surfaces below ask a different, complementary question: how does a prescribed variation in liquidity, forcing and resilience across log-moneyness shape volatility at each maturity? A local-volatility surface derived from the moving zero would require its **state-conditioned** operational coefficient under the pricing measure and a clock that maps it to calendar time. Through v2.0.0 the reproducible results are the structural surfaces and the finite-window variance measurement. Deriving their connection dynamically, establishing a general diffusion law and testing whether price alone is a sufficient Markov state belong to the subsequent EFT project. [Pricing projection (§6.1)](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.tex#L359) · [Finite-window interpretation (§17)](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.tex#L1641)
 
-## Second figure: the combined structural surfaces at high and low <i>z</i>
+## Figures 1–3. Volatility over log-moneyness and maturity
 
 ![Combined structural high-z surface and contour pair](figures/v2/structural/readme-combined-structural-high-z-pair-v1.png)
 
-**Figure. Combined structural reaction-boundary volatility surface under the high-<i>z</i> response regime.** Panel A gives the boxed surface view of the projected local volatility $`\sigma_{\mathrm{loc}}`$ over log-moneyness $`m=\ln(x/x_0)`$ and maturity $`T`$. Panel B gives the corresponding black-line contour projection of the same surface. Both views show the skew generated by the prescribed liquidity and resilience profiles. The high-<i>z</i> case emphasises the response-sensitive regime in which liquidity, resilience, and the structural response profile combine to produce a persistent skew-like surface over maturity. The contour view is included because it is easier to compare shape, monotonicity, and curvature across regimes without the visual distortion of a 3D perspective plot.
+**Figure 1. High-<i>z</i> structural volatility, $\sigma_{\mathrm{loc}}^{\mathrm{high}}(m,T)$.** Panel A gives the boxed surface view of the projected local volatility $`\sigma_{\mathrm{loc}}`$ over log-moneyness $`m=\ln(x/x_0)`$ and maturity $`T`$. Panel B gives the corresponding black-line contour projection of the same surface. Both views show the skew generated by the prescribed liquidity and resilience profiles. The high-<i>z</i> case emphasises the response-sensitive regime in which liquidity, resilience, and the structural response profile combine to produce a persistent skew-like surface over maturity. The contour view is included because it is easier to compare shape, monotonicity, and curvature across regimes without the visual distortion of a 3D perspective plot.
 
 ![Combined structural low-z surface and contour pair](figures/v2/structural/readme-combined-structural-low-z-pair-v1.png)
 
-**Figure. Combined structural reaction-boundary volatility surface under the low-<i>z</i> response regime.** Panel A shows the surface on the same log-moneyness and maturity grid as the high-<i>z</i> pair above. Panel B shows its contours. At fixed forcing exponent the leading low-<i>z</i> response is independent of resilience, so liquidity and downside forcing account for the state dependence. The high-<i>z</i> branch adds a resilience-dependent tilt. All six structural surfaces use the same log-moneyness and maturity bounds, height limits and colour scale (0.4–1.6 in projected local volatility).
+**Figure 2. Low-<i>z</i> structural volatility, $\sigma_{\mathrm{loc}}^{\mathrm{low}}(m,T)$.** Panel A shows the surface on the same log-moneyness and maturity grid as the high-<i>z</i> pair above. Panel B shows its contours. At fixed forcing exponent the leading low-<i>z</i> response is independent of resilience, so liquidity and downside forcing account for the state dependence. The high-<i>z</i> branch adds a resilience-dependent tilt. All six structural surfaces use the same log-moneyness and maturity bounds, height limits and colour scale (0.4–1.6 in projected local volatility).
 
 Both pairs show the **frozen** boundary at a prescribed operational resolution. The [principal regime map](#key-figure-the-operational-scale-regime-map) uses the same dimensionless lag to ask when slow reassessment allows the **translating** zero to sustain approximately linear variance growth. [Supplement §8.3, comparison of the two surfaces](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.tex#L561) · [Supplement §16, moving-zero regime map](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.tex#L1353) · [Profile definitions](config/profile-definitions-v1.json) · [Sensitivity summary](outputs/stage09-sensitivity-summary-v1.csv) · [Figure register](figure-table-provenance-register.csv)
 
-## Third surface: effective second cumulant
+[![Figure 3. Candidate EFT volatility on the shared axes](figures/v2/structural/readme-combined-structural-eft-pair-v1.png)](figures/v2/structural/mpl-surface3d-combined-structural-eft-v3.pdf)
+
+**Figure 3. Candidate EFT volatility, $\sigma_{\mathrm{EFT}}^{\mathrm{cand}}(m,T)$.** The height is the square root of the full common-input increment variance rate multiplied by the activity clock. Figure 3 uses the combined high-<i>z</i> state profile from Figure 1 and fixes the dimensionless slow-rate floor at $r=10^{-6}$. All three panels use the same axes, volatility units and colour limits. This is a prescribed projection for comparison. [Python](scripts/render_shared_structural_surfaces.py) · [Plotted values](outputs/v2/eft-projected-volatility.csv)
+
+## Figure 4. Operational lag and rate floor
 
 [![Effective Second-Cumulant Surface and contours across operational lag and the slow reassessment-rate floor](figures/v2/effective-second-cumulant.png)](figures/v2/effective-second-cumulant.pdf)
 
-**Figure. Operational increment variance rate of the common-input candidate.** The surface and contours use a common reference rate of 0.16. For γ = 0.55 and b = 0.225, the near-constant-rate interval extends from z = 501 to about 200,000 at r = 10⁻⁶. By r = 5.62 × 10⁻⁵, the slope no longer stays between 0.9 and 1.1 for a full decade on the sampled grid. The zero-floor reference is evaluated separately. [Python source](scripts/run_effective_cumulant_surface.py) · [Surface data](outputs/v2/effective-cumulant-surface.csv) · [Measured intervals](outputs/v2/effective-cumulant-windows.csv) · [Ideal reference](outputs/v2/effective-cumulant-ideal.csv)
+**Figure 4. Normalized operational variance rate, $\Xi_{\mathrm{EFT}}/\Xi_*$.** The surface and contours use a common reference rate of 0.16. For γ = 0.55 and b = 0.225, the near-constant-rate interval extends from z = 501 to about 200,000 at r = 10⁻⁶. By r = 5.62 × 10⁻⁵, the slope no longer stays between 0.9 and 1.1 for a full decade on the sampled grid. The zero-floor reference is evaluated separately. [Python source](scripts/run_effective_cumulant_surface.py) · [Surface data](outputs/v2/effective-cumulant-surface.csv) · [Measured intervals](outputs/v2/effective-cumulant-windows.csv) · [Ideal reference](outputs/v2/effective-cumulant-ideal.csv)
 
 ## Current situation: v2.1.0 candidate
 

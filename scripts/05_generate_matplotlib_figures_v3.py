@@ -37,6 +37,7 @@ PROFILE_LABELS = {
 REGIME_LABELS = {
     "low_z": "low-z response",
     "high_z": "high-z response",
+    "eft": "common-input EFT",
 }
 
 
@@ -110,7 +111,7 @@ def save_surface(profile, regime, m, T, vol, *, limits=None, directory=None):
     plt.close(fig)
 
 
-def save_contour(profile, regime, m, T, vol):
+def save_contour(profile, regime, m, T, vol, *, directory=None):
     sid = surface_id(profile, regime)
     M, TT = np.meshgrid(m, T)
     fig, ax = plt.subplots(figsize=(6.6, 4.8))
@@ -136,7 +137,7 @@ def save_contour(profile, regime, m, T, vol):
     )
     fig.tight_layout()
     for ext in ("pdf", "png"):
-        path = FIGURES_DIR / f"mpl-contour-lines-{sid}-v3.{ext}"
+        path = (directory or FIGURES_DIR) / f"mpl-contour-lines-{sid}-v3.{ext}"
         fig.savefig(path, dpi=220, bbox_inches="tight")
     plt.close(fig)
 

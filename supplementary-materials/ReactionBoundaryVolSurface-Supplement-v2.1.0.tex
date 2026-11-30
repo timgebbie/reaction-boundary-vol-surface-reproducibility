@@ -584,8 +584,37 @@ floor for the translating zero; its measured response exponent is distinct
 from either frozen surface multiplier.
 
 \FloatBarrier
+\subsection{Candidate volatility on the structural grid}
+For direct comparison with the two combined surfaces we use the same
+$m,T,\Delta=1$, structural amplitudes and activity clock. As in the high-$z$
+case, $\nu(m)\Delta=10\exp(m)$. We prescribe $r=10^{-6}$, $\gamma=0.55$,
+$b=0.225$, $\kappa_*/G_0=1.2$ and $g_R/\nu^b=3$ at each state.
+Write $X(z,r)$ for the dimensionless full rate computed with unit spectral
+amplitude from the two transfers in Eq.~\eqref{eq:eft-matched-cumulant}.
+Rescaling frequency by $\nu$ and impulse response by
+$G_0=\sqrt{\nu}/(\mathcal L\sqrt{4\pi D})$ gives
+\[
+ \sigma_{\rm EFT}^{\rm cand}(m,T)=
+ \left[\alpha(T)\frac{C_\gamma\mathcal A_{\rm eff}(m)\nu(m)^\gamma}
+ {4\pi\mathcal L(m)^2} X(\nu(m)\Delta,r)\right]^{1/2},
+ \qquad C_\gamma=2\Gamma(1-\gamma)\sin(\pi\gamma/2).
+\]
+Here $\mathcal A_{\rm eff}=\mathcal A_m/D$ as in Section~2. All three
+heights are volatilities in the same simulation units. The state dependence
+is prescribed; a pricing interpretation requires the conditioning and
+measure assumptions of Section~6.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.485\linewidth]{\FigDir/v2/structural/mpl-surface3d-combined-structural-eft-v3.pdf}\hfill
+\includegraphics[width=.485\linewidth]{\FigDir/v2/structural/mpl-contour-lines-combined-structural-eft-v3.pdf}
+\caption{Candidate projected EFT volatility $\sigma_{\rm EFT}^{\rm cand}(m,T)$.
+Both views use the same data. The boxed surface shares the limits and colour
+normalisation of the combined high- and low-$z$ structural surfaces.}
+\label{fig:eft-projected-volatility}
+\end{figure}
+\FloatBarrier
+
 \subsection{Effective second-cumulant surface}\label{sec:eft-surface}
-The third surface in the combined comparison asks whether the increment
+The additional operational diagnostic asks whether the increment
 variance rate of a candidate moving boundary can remain nearly constant
 while the operational lag changes. We fix the local coefficients and
 give the two channels the same primary forcing. With the notation of
