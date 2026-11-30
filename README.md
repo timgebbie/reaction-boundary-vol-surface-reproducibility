@@ -1,6 +1,6 @@
 # Reaction-boundary volatility surface reproducibility bundle
 
-Version: v2.0.0 — Boundary response across operational scales
+Candidate v2.1.0 — Effective response kernel and increment variance
 
 Supplementary code and materials for:
 
@@ -8,7 +8,7 @@ Supplementary code and materials for:
 
 The consolidated mathematical and computational supplement follows the frozen-boundary calculation through the translating zero, its response to liquidity reassessment and the variance of its increments. Section 16 introduces the operational-scale regime map and tests how much an earlier price adds once the present price is known.
 
-> [Supplement v2.0.0 (PDF)](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.pdf) · [Consolidated LaTeX source](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.tex) · [Historical supplement to v1.0.0](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v0.1.pdf)
+> [Supplement v2.1.0 (PDF)](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.1.0.pdf) · [v2.1.0 LaTeX source](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.1.0.tex) · [Supplement v2.0.0 (PDF)](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.pdf) · [Consolidated LaTeX source](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.tex) · [Historical supplement to v1.0.0](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v0.1.pdf)
 
 This repository is a quantitative-finance reproducibility bundle. Its purpose is to show how the reaction-boundary variance construction generates projected local-volatility surface shapes from liquidity, resilience, and response terms. The code is included so that the figures, tables, diagnostics, and sensitivity checks can be regenerated from the same parameter profiles used in the supplementary materials. This is slightly over-engineered so that it can be easily extended for more sophisticated simulation and calibration work if required. 
 
@@ -106,6 +106,13 @@ The v2.0.0 milestone reproduces the complete numerical sequence from the accepte
 | [Supplement §§15–16](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.tex#L1199) | Nonlinear root dynamics, the operational-scale regime map and conditional price memory. |
 
 ## Future situation: possible extensions
+
+![Operational flow from persistent forcing to the frozen response, collective translation and conditional calendar-time projection](figures/operational-eft-flow.png)
+
+The frozen branches describe one Abel response. The collective branch adds a
+neutral translation and prescribed reassessment spectrum. Appendices A and B
+derive its ideal balance and calculate the signed cross contribution for a
+candidate common-input kernel. [Calculation and replay checks](docs/audits/effective-kernel-v2.1.0.md)
 
 ### Planned checkpoints through v2.0.0
 

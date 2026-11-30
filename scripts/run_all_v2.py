@@ -10,8 +10,9 @@ STAGES = (
     "run_liquidity_feedback", "run_response_balance", "run_root_variance",
     "run_phase_shape", "run_nonlinear_field", "check_nonlinear_speed",
     "run_scale_window", "run_matched_refinement", "compose_readme_low_z",
+    "reproduce_kernel_figure", "check_effective_cumulant", "render_eft_flow",
 )
-SUPPLEMENT = "ReactionBoundaryVolSurface-Supplement-v2.0.0"
+SUPPLEMENT = "ReactionBoundaryVolSurface-Supplement-v2.1.0"
 
 
 def main():
