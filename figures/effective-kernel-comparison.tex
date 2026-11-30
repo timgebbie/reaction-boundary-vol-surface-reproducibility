@@ -5,6 +5,10 @@
 %              /(r^(2*b)+2*g*r^b*cos(pi*b)+g^2) dr.
 % Frozen component exp(-x)/sqrt(x); collective k*E_b(-g*x^b).
 % Values below 1e-12 clipped for log plotting only (outside displayed range).
+\begingroup
+\providecommand{\eftFrozenColour}{black!65}
+\providecommand{\eftCollectiveColour}{black!75}
+\providecommand{\eftSumColour}{black}
 \begin{tikzpicture}
 \begin{loglogaxis}[
  % Native single-column geometry: do not resize the finished picture.
@@ -19,7 +23,7 @@
  legend style={font=\fontsize{8.5}{10}\selectfont,draw=black!45,fill=white,at={(.98,.98)},anchor=north east,cells={anchor=west},row sep=1pt,inner sep=2pt},
  legend image post style={line width=.9pt},
  clip=true,unbounded coords=discard]
- \addplot[black!65,dashed,line width=.9pt,no marks] coordinates {
+ \addplot[\eftFrozenColour,dashed,line width=.9pt,no marks] coordinates {
   (0.01,9.9004983) (0.010592537,9.6139026) (0.011220185,9.3352754) (0.011885022,9.0643862) (0.012589254,8.8010109)
   (0.013335214,8.5449316) (0.014125375,8.2959367) (0.014962357,8.0538202) (0.015848932,7.8183822) (0.01678804,7.589428)
   (0.017782794,7.3667686) (0.018836491,7.1502202) (0.019952623,6.939604) (0.02113489,6.7347462) (0.022387211,6.535478)
@@ -55,7 +59,7 @@
   (100,1e-12)
  };
  \addlegendentry{Frozen $G_f$}
- \addplot[black!75,densely dotted,line width=1.1pt,no marks] coordinates {
+ \addplot[\eftCollectiveColour,densely dotted,line width=1.1pt,no marks] coordinates {
   (0.01,0.54196462) (0.010592537,0.53803523) (0.011220185,0.53411113) (0.011885022,0.53019267) (0.012589254,0.52628018)
   (0.013335214,0.522374) (0.014125375,0.51847445) (0.014962357,0.51458187) (0.015848932,0.51069659) (0.01678804,0.50681894)
   (0.017782794,0.50294923) (0.018836491,0.49908779) (0.019952623,0.49523494) (0.02113489,0.49139098) (0.022387211,0.48755624)
@@ -91,7 +95,7 @@
   (100,0.10922047)
  };
  \addlegendentry{Collective $G_{\mathrm{eff}}$}
- \addplot[black,line width=1.15pt,no marks] coordinates {
+ \addplot[\eftSumColour,line width=1.15pt,no marks] coordinates {
   (0.01,10.442463) (0.010592537,10.151938) (0.011220185,9.8693866) (0.011885022,9.5945789) (0.012589254,9.327291)
   (0.013335214,9.0673056) (0.014125375,8.8144111) (0.014962357,8.5684021) (0.015848932,8.3290788) (0.01678804,8.096247)
   (0.017782794,7.8697179) (0.018836491,7.649308) (0.019952623,7.4348389) (0.02113489,7.2261372) (0.022387211,7.0230342)
@@ -130,4 +134,4 @@
  \draw[black!45,densely dashdotted,line width=.55pt] (axis cs:1,.001)--(axis cs:1,4);
  \node[font=\fontsize{9}{11}\selectfont,anchor=south west,fill=white,inner sep=1pt] at (axis cs:1,.002) {$x=1$};
 \end{loglogaxis}
-\end{tikzpicture}
+\end{tikzpicture}\endgroup

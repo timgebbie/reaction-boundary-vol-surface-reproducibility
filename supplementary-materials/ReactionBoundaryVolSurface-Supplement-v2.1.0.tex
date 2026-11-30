@@ -584,6 +584,68 @@ floor for the translating zero; its measured response exponent is distinct
 from either frozen surface multiplier.
 
 \FloatBarrier
+\subsection{Effective second-cumulant surface}\label{sec:eft-surface}
+The third surface in the combined comparison asks whether the increment
+variance rate of a candidate moving boundary can remain nearly constant
+while the operational lag changes. We fix the local coefficients and
+give the two channels the same primary forcing. With the notation of
+Appendix~\ref{app:eft-matched-kernel}, remove the rates below $r$ from the
+ideal reassessment spectrum without redistributing their weight:
+\[
+ K_r(s)=\frac{\sin(\pi b)}{\pi}\int_r^\infty
+       \frac{\lambda^{-b}}{s+\lambda}\,d\lambda,\qquad
+ \widehat G_f(s)=\frac{\sqrt\pi}{\sqrt{1+s}},\qquad
+ \widehat G_c(s)=\frac{1.2}{s[1+3K_r(s)]}.
+\]
+The transfers use dimensionless operational units. Equation~\eqref{eq:eft-matched-cumulant}
+then gives the full variance rate and its signed cross contribution.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.99\linewidth]{\FigDir/v2/effective-second-cumulant.pdf}
+\caption{Effective Second-Cumulant Surface. The horizontal coordinates are
+$z=\nu_u\Delta$ and $r=\lambda_{\min}/\nu_u$. Panel A shows the boxed surface. Panel B gives contours of its height on the same grid. The logarithmic height and
+colour show $\Xi_{\rm EFT}/\Xi_*$ with the same $\Xi_*=(1.2/3)^2=0.16$
+throughout. The dimensionless parameters are $\nu_u=1$, $\gamma=0.55$,
+$b=0.225$, $\kappa_*/G_0=1.2$, $g_R/\nu_u^b=3$ and unit two-sided input
+spectral amplitude, $S_m(\omega)=|\omega|^{\gamma-1}$. The frozen kernel
+in units of $G_0$ is $e^{-z}/\sqrt z$ at impulse lag $z$.
+The microscopic cutoff is zero, the upper reassessment rate is infinite,
+and the floor truncates the prescribed rate measure. Each point is a
+fixed-coefficient operational-time closure diagnostic.}
+\label{fig:effective-second-cumulant}
+\end{figure}
+
+On 20 equal log intervals per decade we measure
+$\alpha=1+\delta\log\Xi_{\rm EFT}/\delta\log z$, the secant estimate
+of $\partial\log V_{\rm EFT}/\partial\log\Delta$. A sustained interval
+requires $0.9\leq\alpha\leq1.1$ on every step through at least one decade.
+The following are grid endpoints; the test imposes no crossover location.
+\begin{center}\begin{tabular}{lrr}\toprule
+$r$ & First qualifying $z$ & Last qualifying $z$ \\\midrule
+$0$ (separate ideal reference) & 562 & $10^8$ (grid end)\\
+$10^{-8}$ & 562 & $2.00\times10^7$\\
+$10^{-6}$ & 501 & $2.00\times10^5$\\
+$3.16\times10^{-5}$ & 501 & $6.31\times10^3$\\
+$5.62\times10^{-5}$ to $10^{-2}$ (sampled floors) & \multicolumn{2}{c}{no qualifying decade}\\\bottomrule
+\end{tabular}\end{center}
+Thus the rate survives over a finite range of operational lags at small
+positive floor. For example, at $r=10^{-6}$ the normalized height ranges
+from $0.926$ to $1.080$ over the qualifying interval. Its upper boundary
+moves inward as the floor rises. At positive $r$, $K_r(0)$ is finite;
+the eventual variance slope is $2-\gamma=1.45$ under the stipulated forcing.
+At $r=0$, $K_0(s)=s^{-b}$ and the balanced slope tends to one.
+The ideal reference is tabulated separately from the positive-floor mesh.
+
+Across all 4,089 positive-floor points, direct integration of the squared
+common-input transfer agreed with the integrated frozen, collective and
+signed cross terms to relative error below $2\times10^{-15}$.
+Doubling the resolved oscillatory tail from 64 to 128 periods changed
+the full rates by at most $4.2\times10^{-7}$ relatively and preserved all
+qualifying intervals. Independent adaptive quadrature also checks selected
+positive floors and the ideal reference. The diagnostic does not establish
+a pricing-measure surface or identify the reassessment spectrum from data.
+
+\FloatBarrier
 
 \section{Robustness Checks}
 
@@ -1805,7 +1867,7 @@ Thus $\Xi_{\mathrm{EFT}}=\Xi_f+\Xi_c+\Xi_{\mathrm{cross}}$ for the sum in Eq.~\e
 \ifdefined\eftpreviewfigurebreak\eftpreviewfigurebreak\fi
 \begin{figure}[!htbp]
  \centering
- \input{\FigDir/effective-kernel-comparison.tex}
+ \input{\FigDir/effective-kernel-comparison-colour.tex}
  \caption{Illustrative normalized candidate response of Eq.~\eqref{eq:eft-matched-candidate} in the ideal homogeneous continuum. With $x=\nu_u\tau$ and $G_0=\sqrt{\nu_u}/(\mathcal L_u\sqrt{4\pi D_u})$, the frozen curve is $e^{-x}/\sqrt{x}$ and the collective curve is $(\kappa_*/G_0)E_b[-(g_R/\nu_u^b)x^b]$. The example uses $\gamma=0.55$, $b=0.225$, $\kappa_*/G_0=1.2$ and $g_R/\nu_u^b=3$. The solid curve is their candidate sum; the collective tail approaches $x^{-b}$ in the ideal scaling limit. The vertical line marks the frozen resilience scale, not a proved crossover or diffusive window. Microscopic regularisation and physical reassessment-rate cutoffs are omitted; the plot does not establish matching to the moving root or diffusion.}
  \label{fig:eft-matched-kernel}
 \end{figure}

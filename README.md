@@ -56,6 +56,23 @@ If the displacement response decays approximately as $`G_{\mathrm{eff}}(\Delta)\
 
 v1.3.0 measures the causal transfer and the error from eliminating fast reassessment rates. v1.4.0 independently estimates the input exponent $`\gamma`$. v1.5.0 measures the aligned actual-root increment variance $`V_y(\Delta)`$, and a positive, approximately constant $`V_y(\Delta)/\Delta`$ on the same prespecified interval. Off-match rates, a finite slow-rate floor and non-aligned forcing test the limits of the construction. The feedback spectrum is prescribed in this construction. v1.6.0 measures the transverse contribution in a specified linearised field. The v1.7.0 calculation observes the nonlinear zero directly. Section 16 follows the same nonlinear paths under finer spatial and temporal resolution. The paths converge to the stated displacement tolerance, while each tested nonlinear case retains lags outside the variance-slope band. The EFT project takes up the kinetic origin of the reassessment spectrum. [Supplement §§11–16](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.tex#L685)
 
+### From response balance to the effective second cumulant
+
+The balance exponent selects a candidate collective response. **Equation (37)** asks what variance rate a boundary increment inherits if the same primary signed flow drives both the frozen and collective responses. At fixed coefficients and operational lag $\Delta$, write $\widehat G_{\mathrm{EFT}}=\widehat G_f+\widehat G_c$. With the two-sided angular-frequency spectrum $S_m$, the second cumulant per unit operational lag is
+
+$$
+\Xi_{\mathrm{EFT}}(\Delta)
+=\frac{V_{\mathrm{EFT}}(\Delta)}{\Delta}
+=\frac{1}{2\pi\Delta}\int_{\mathbb R}
+4\sin^2(\omega\Delta/2)\,
+\left|\widehat G_f(i\omega)+\widehat G_c(i\omega)\right|^2
+S_m(\omega)\,d\omega .
+$$
+
+The squared transfer contains the signed cross term $2\operatorname{Re}(\widehat G_f\overline{\widehat G_c})$. For the ideal reference at $\gamma=0.55$, $b=0.225$ and $z=100$, the frozen and collective contributions are 0.07330 and 0.12604. Their cross contribution of 0.03163 brings the full rate to 0.23097. [Supplement Eq. (37)](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.1.0.tex#L1862) · [Independent component calculation](scripts/check_effective_cumulant.py)
+
+The third surface varies the slow reassessment-rate floor at fixed local coefficients. A sustained near-constant rate requires the measured slope $\partial\log V_{\mathrm{EFT}}/\partial\log\Delta$ to stay near one across a lag interval. Inferring a state-conditioned pricing coefficient still requires a clock and a pricing-measure projection. [Third surface](#third-surface-effective-second-cumulant) · [Measured intervals](outputs/v2/effective-cumulant-windows.csv)
+
 ### What this means for the local-volatility surface
 
 The near-constant ratio $`V_y(\Delta)/\Delta`$ gives an operational variance scale for the aligned moving zero over the measured decade. The two surfaces below ask a different, complementary question: how does a prescribed variation in liquidity, forcing and resilience across log-moneyness shape volatility at each maturity? A local-volatility surface derived from the moving zero would require its **state-conditioned** operational coefficient under the pricing measure and a clock that maps it to calendar time. Through v2.0.0 the reproducible results are the structural surfaces and the finite-window variance measurement. Deriving their connection dynamically, establishing a general diffusion law and testing whether price alone is a sufficient Markov state belong to the subsequent EFT project. [Pricing projection (§6.1)](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.tex#L359) · [Finite-window interpretation (§17)](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.tex#L1641)
@@ -72,7 +89,13 @@ The near-constant ratio $`V_y(\Delta)/\Delta`$ gives an operational variance sca
 
 Both pairs show the **frozen** boundary at a prescribed operational resolution. The [principal regime map](#key-figure-the-operational-scale-regime-map) uses the same dimensionless lag to ask when slow reassessment allows the **translating** zero to sustain approximately linear variance growth. [Supplement §8.3, comparison of the two surfaces](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.tex#L561) · [Supplement §16, moving-zero regime map](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.tex#L1353) · [Profile definitions](config/profile-definitions-v1.json) · [Sensitivity summary](outputs/stage09-sensitivity-summary-v1.csv) · [Figure register](figure-table-provenance-register.csv)
 
-## Current situation: v2.0.0
+## Third surface: effective second cumulant
+
+[![Effective Second-Cumulant Surface and contours across operational lag and the slow reassessment-rate floor](figures/v2/effective-second-cumulant.png)](figures/v2/effective-second-cumulant.pdf)
+
+**Figure. Operational increment variance rate of the common-input candidate.** The surface and contours use a common reference rate of 0.16. For γ = 0.55 and b = 0.225, the near-constant-rate interval extends from z = 501 to about 200,000 at r = 10⁻⁶. By r = 5.62 × 10⁻⁵, the slope no longer stays between 0.9 and 1.1 for a full decade on the sampled grid. The zero-floor reference is evaluated separately. [Python source](scripts/run_effective_cumulant_surface.py) · [Surface data](outputs/v2/effective-cumulant-surface.csv) · [Measured intervals](outputs/v2/effective-cumulant-windows.csv) · [Ideal reference](outputs/v2/effective-cumulant-ideal.csv)
+
+## Current situation: v2.1.0 candidate
 
 The accepted v1.9.0 integration relates the frozen structural surfaces to the translating-root response. The v1.8.0 calculation measures the operational-scale window of the aligned moving zero and tests its limits under slow-rate and nonlinear controls.
 
@@ -112,22 +135,7 @@ The v2.0.0 milestone reproduces the complete numerical sequence from the accepte
 The frozen branches describe one Abel response. The collective branch adds a
 neutral translation and prescribed reassessment spectrum. Appendices A and B
 derive its ideal balance and calculate the signed cross contribution for a
-candidate common-input kernel. [Calculation and replay checks](docs/audits/effective-kernel-v2.1.0.md)
-
-### Planned checkpoints through v2.0.0
-
-| Checkpoint | Scientific question or evidence |
-|---|---|
-| v1.0.1 and v1.1.0 (accepted) | Replay the released surfaces and verify the frozen, finite-cutoff boundary variance independently in frequency and time. |
-| v1.2.0 (accepted) | Resolve the translation mode and stable shape spectrum, and test the exact aligned moving root. |
-| v1.3.0 (accepted) | Introduce prescribed liquidity feedback and quantify the response error from eliminating fast rates. |
-| v1.4.0 (accepted) | Measure the integrated root propagator and input memory independently to test the Bouchaud balance. |
-| v1.5.0 (accepted) | Measure actual-root variance on the same prespecified operational-time window, including off-match and finite-rate-floor controls. |
-| v1.6.0 (accepted) | Measure signed phase–shape covariance under independent and common driving. |
-| v1.7.0 (accepted) | Test root preservation and convergence for the nonlinear, non-aligned field. |
-| v1.8.0 (accepted) | Map the intermediate response, measure residual memory and refine the nonlinear paths. |
-| v1.9.0 (accepted) | Audit claims against their hypotheses, equations and computations, and reproduce the consolidated supplement. |
-| v2.0.0 | Assemble the verified results and their limits in a citable code and supplement milestone, approved on 26 November 2026. |
+candidate common-input kernel. [Supplement kernel figure in colour](figures/effective-kernel-comparison-colour.pdf) · [Target-paper figure in monochrome](figures/effective-kernel-comparison.pdf) · [Appendix figure code](scripts/reproduce_kernel_figure.py) · [Calculation and replay checks](docs/audits/effective-kernel-v2.1.0.md)
 
 ### Beyond v2.0.0: an effective field theory from bid and ask liquidity
 
@@ -181,11 +189,11 @@ The historical Windows author run used Python 3.13.9. The November replay and v1
 ```bash
 git clone https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility.git
 cd reaction-boundary-vol-surface-reproducibility
-# The v2.0.0 edition is on main.
+# Current v2.1.0 candidate. Use git checkout v2.0.0 for the accepted release.
 git checkout main
 ```
 
-The scientific source used for the end-to-end replay is pinned at [`a3c4eab`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/commit/a3c4eab3290c4de4ea36e0eb7476bc0aa8d6ce4e). Its accepted companion is pinned at [`8aee853`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/tree/8aee853482fced712fbe543a2093f2449e4ad603). For the v2.0.0 source and companion, use the final edition on `main` or the versioned release bundle. For the accepted v1.7.0 calculation, use commit `f83f8690c45505b5f73cbc9a2a707dc88d0faf32`. For the original published surfaces alone, use the same repository at tag `v1.0.0`.
+The scientific source used for the end-to-end replay is pinned at [`a3c4eab`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/commit/a3c4eab3290c4de4ea36e0eb7476bc0aa8d6ce4e). Its accepted companion is pinned at [`8aee853`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/tree/8aee853482fced712fbe543a2093f2449e4ad603). For the v2.0.0 source and companion, use tag `v2.0.0` or the versioned release bundle. For the accepted v1.7.0 calculation, use commit `f83f8690c45505b5f73cbc9a2a707dc88d0faf32`. For the original published surfaces alone, use the same repository at tag `v1.0.0`.
 
 ### Install dependencies
 
@@ -239,7 +247,9 @@ python -m pip install -r requirements-response.txt
 
 ### Reproducing the active outputs
 
-Run the convenience wrapper:
+For the complete v2 route, run `python scripts/run_all_v2.py` after installing the response requirements. This reproduces the numerical tests, surfaces, appendix figures and supplement. The graphics stages use Inkscape, pdfLaTeX, latexmk and pdftoppm.
+
+For the historical v1 figures and tables, run:
 
 ```bash
 python scripts/run_all.py
@@ -416,16 +426,9 @@ The frozen variance, neutral translation mode and causal response provide the su
 
 | Decision record | Current position |
 |---|---|
-| Current situation | v2.0.0 approved following the full candidate replay. |
+| Current situation | v2.0.0 is the accepted release. The v2.1.0 mainline candidate adds the effective-kernel checks and third surface. |
 | Future situation | The subsequent EFT project addresses nonlinear diffusion, price-only Markov closure and a state-conditioned surface. |
 | Accepted evidence | Historical surface replay, independent frozen-variance comparison, translating spectrum and aligned-root residual, independent causal-response and shell-reduction checks, the matched and offset balance measurements, and the independent moving-zero variance. The signed phase–shape decomposition agrees with the cross-spectral comparison. See the version table. |
 | Unresolved issues | Historical archive reconciliation and the derivation of effective liquidity feedback from physical kinetics. |
 | Precision of controls | Three response and four primary offset variance classifications remain inconclusive. These classifications are retained in v2.0.0. |
 | Next gate | The next scientific work belongs to the effective field theory project. |
-
-### Full Python replay (v2.0.1 portability candidate)
-
-Use Linux Python 3.12.14 and install `requirements-response.txt`. Then run
-`python scripts/run_all_v2.py` in an extracted copy. The route includes the
-scientific tests, twelve recorded script stages, Inkscape conversion and the
-supplement build with latexmk. The historical v1 route remains available.

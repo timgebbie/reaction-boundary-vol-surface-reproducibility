@@ -6,13 +6,14 @@ from reproduce_kernel_figure import B, G, K, collective
 GAMMA = 0.55
 
 
-def rate(delta, component):
+def rate(delta, component, memory=None):
     # Integrate in x=w*delta. Both signs of frequency are included.
     def power(x):
         w = x / delta
         s = 1j * w
         frozen = sqrt(pi) / (1 + s)**0.5
-        moving = K * s**(B-1) / (s**B + G)
+        moving = (K * s**(B-1) / (s**B + G) if memory is None
+                  else K / (s * (1 + G*memory(w))))
         terms = (abs(frozen+moving)**2, abs(frozen)**2, abs(moving)**2,
                  2*(frozen*moving.conjugate()).real)
         return terms[component] * w**(GAMMA-1) / delta**2

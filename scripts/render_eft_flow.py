@@ -23,3 +23,14 @@ if __name__ == "__main__":
         subprocess.run(["pdftoppm", "-r", "200", "-png", "-singlefile",
                         str(source.with_suffix(".pdf")), "figures/operational-eft-flow"],
                        cwd=ROOT, check=True)
+
+        for stem in ("effective-kernel-comparison", "effective-kernel-comparison-colour"):
+            wrapper = (r"\documentclass[border=3pt]{standalone}"
+                       r"\usepackage{amsmath,amssymb,pgfplots}"
+                       r"\pgfplotsset{compat=1.18}"
+                       r"\begin{document}\input{figures/" + stem + r".tex}\end{document}")
+            source = Path(tmp) / (stem + ".tex")
+            source.write_text(wrapper)
+            subprocess.run(["pdflatex", "-halt-on-error", "-interaction=batchmode",
+                            f"-output-directory={tmp}", str(source)], cwd=ROOT, check=True)
+            (ROOT/"figures"/(stem+".pdf")).write_bytes(source.with_suffix(".pdf").read_bytes())

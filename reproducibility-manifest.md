@@ -56,7 +56,7 @@ The scientific paper is [Angstmann and Gebbie, arXiv:2607.05011v4](https://arxiv
 | W06, v1.5.0 | `python -W error scripts/run_root_variance.py` | [Joint lag table](outputs/v2/root-variance-window.csv), [root checks](outputs/v2/root-variance-roots.csv), [figure](figures/v2/root-variance.svg) and [computational audit](docs/audits/actual-root-variance-v1.5.0.md) |
 | W07, v1.6.0 | `python -W error scripts/run_phase_shape.py` | [Full window](outputs/v2/phase-shape-window.csv), [design and spectrum](outputs/v2/phase-shape-designs.csv) and [audit](docs/audits/phase-shape-v1.6.0.md) |
 
-Install `requirements-response.txt`. Run the scientific tests with `python -W error -m unittest discover -s tests -v`. See the [README checkpoint table](README.md#planned-checkpoints-through-v200) for W08–W11 and the [version policy](VERSION_POLICY.md) for acceptance.
+Install `requirements-response.txt`. Run the scientific tests with `python -W error -m unittest discover -s tests -v`. See the [v2.0.0 replay audit](docs/audits/release-candidate-v2.0.0-rc.1.md) for the completed stages and the [version policy](VERSION_POLICY.md) for acceptance.
 
 The [v1.2.0 mathematical supplement](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v1.2.0.tex) accompanies the accepted W01/W02 software. From the repository root run `latexmk -pdf -outdir=supplementary-materials supplementary-materials/ReactionBoundaryVolSurface-Supplement-v1.2.0.tex`. The two vector figure PDFs in `figures/v2/` render the W01 and W02 SVG outputs for pdfLaTeX. The historical v0.1 source and figures retain their original identities.
 
