@@ -162,26 +162,34 @@ def plot(height):
 def plot_heatmap(height, windows):
     """Plot the full rate and the sustained slope intervals at each sampled floor."""
     plt = STYLE.plt
-    fig, ax = plt.subplots(figsize=(7.4, 4.7), layout="constrained")
-    ax.set(xscale="log", yscale="log")
+    fig, (heat, contour) = plt.subplots(1, 2, figsize=(9.4, 5.25), sharex=True, sharey=True)
+    fig.subplots_adjust(left=.085, right=.98, bottom=.21, top=.91, wspace=.16)
+
     def log_edges(axis):
         step = np.sqrt(axis[1]/axis[0])
         return np.r_[axis/step, axis[-1]*step]
-    image = ax.pcolormesh(log_edges(Z), log_edges(FLOORS), height, shading="flat",
-                          cmap="viridis", norm=LogNorm(height.min(),height.max()), rasterized=True)
+
+    for ax in (heat, contour):
+        ax.set(xscale="log", yscale="log", xlim=(Z[0], Z[-1]), ylim=(FLOORS[0], FLOORS[-1]),
+               xlabel=r"Operational lag $z=\nu_u\Delta$")
+        ax.set_box_aspect(1)
+        ax.tick_params(labelsize=9)
+    heat.set_ylabel(r"Rate floor $r=\lambda_{\min}/\nu_u$")
+    heat.set_title("(a)  Heat map", loc="left", fontsize=11)
+    contour.set_title("(b)  Contours of the same rate", loc="left", fontsize=11)
+    image = heat.pcolormesh(log_edges(Z), log_edges(FLOORS), height, shading="flat",
+                            cmap="viridis", norm=LogNorm(height.min(), height.max()), rasterized=True)
     for r, start, end in windows:
         if r > 0 and start != "":
-            ax.plot([start,end], [r,r], color="white", lw=1.2, solid_capstyle="butt")
-    ax.plot([],[],color="white",label="Sustained slope window at sampled floor")
-    legend = ax.legend(loc="upper left",fontsize=8,facecolor="#333333",framealpha=.9)
-    for text in legend.get_texts():
-        text.set_color("white")
-    ax.set(xlim=(Z[0],Z[-1]), ylim=(log_edges(FLOORS)[0],log_edges(FLOORS)[-1]),
-           xlabel=r"Operational lag $z=\nu_u\Delta$", ylabel=r"Rate floor $r=\lambda_{\min}/\nu_u$",
-           title="Effective second cumulant and response balance")
-    fig.colorbar(image,ax=ax,pad=.025).set_label(r"Normalized variance rate $\Xi_{\rm EFT}/\Xi_*$")
+            heat.plot([start, end], [r, r], color="white", lw=1.1, solid_capstyle="butt")
+    levels = [.95, 1, 1.25, 2, 5, 10, 25, 50, 100, 250]
+    lines = contour.contour(Z, FLOORS, height, levels=levels, colors="0.25", linewidths=.8)
+    contour.clabel(lines, fmt="%g", fontsize=8)
+    cax = fig.add_axes([.24, .072, .60, .022])
+    fig.colorbar(image, cax=cax, orientation="horizontal").set_label(
+        r"Normalized variance rate $\Xi_{\rm EFT}/\Xi_*$", fontsize=9)
     for ext in ("png","pdf"):
-        fig.savefig(ROOT/"figures/v2"/f"effective-cumulant-heatmap.{ext}",dpi=220)
+        fig.savefig(ROOT/"figures/v2"/f"effective-cumulant-heatmap.{ext}",dpi=220,bbox_inches="tight",pad_inches=.1)
     plt.close(fig)
 
 
