@@ -3,7 +3,9 @@
 import math
 import unittest
 
-from functions.frozen_response import crossover, frozen_variance, time_covariance_check
+from scipy.integrate import quad
+
+from functions.frozen_response import _forcing_factor, crossover, frozen_variance, time_covariance_check
 from functions.response_regimes import f_high_z, f_low_z
 from scripts.run_frozen_response import compare_domains
 
@@ -13,6 +15,22 @@ def slope(first, second, ratio):
 
 
 class FrozenResponseTests(unittest.TestCase):
+    def test_forcing_factor_branch(self):
+        # Adaptive real-rate integral independent of Kummer and Laguerre algorithms.
+        for gamma in (.1, .3, .55, .8, .95):
+            for q in (.01, .25, .9, 1 - 1e-12, 1., 1 + 1e-12, 1.1, 4., 32.):
+                def density(r):
+                    return math.exp(-r) * r**gamma / (1 + (r/q)**2)
+                integral = quad(density, 0, math.inf, epsabs=1e-14, epsrel=1e-12)[0]
+                reference = 2 * q**(-1-gamma) * integral / math.gamma(gamma)
+                value = _forcing_factor(gamma, q, 64)
+                with self.subTest(gamma=gamma, q=q):
+                    self.assertTrue(math.isfinite(value) and value > 0)
+                    self.assertLess(abs(value/reference - 1), 1e-8)
+            left = _forcing_factor(gamma, 1-1e-12, 64)
+            right = _forcing_factor(gamma, 1+1e-12, 64)
+            self.assertLess(abs(left/right-1), 1e-8)
+
     def test_independent_quadrature_and_refinement(self):
         for row in compare_domains():
             with self.subTest(gamma=row["gamma"], nu=row["nu"], tau0=row["tau0"], delta=row["delta"]):

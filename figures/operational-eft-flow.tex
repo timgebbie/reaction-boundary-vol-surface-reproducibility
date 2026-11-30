@@ -1,0 +1,64 @@
+% Accepted EFT-flow-candidate-r2; requires tikz (arrows.meta, calc), graphicx.
+\resizebox{0.78\linewidth}{!}{%
+\begin{tikzpicture}[
+ font=\small, >=Latex,
+ block/.style={draw=black!80,line width=.55pt,rectangle,align=center,inner sep=4pt,outer sep=1pt},
+ wide/.style={block,text width=12.05cm},
+ inset/.style={block,text width=11.45cm},
+ half/.style={block,text width=5.35cm,minimum height=17mm},
+ frozen/.style={half,fill=black!5},
+ collective/.style={half,fill=black!12},
+ arrow/.style={-{Latex[length=2.1mm,width=1.5mm]},line width=.6pt},
+ pathline/.style={line width=.6pt},
+ conditional/.style={arrow,dashed},
+ note/.style={font=\scriptsize,fill=white,inner sep=1.5pt,align=center}
+ ]
+ \node[wide,fill=black!8] (m) at (0,0) {\textbf{Persistent primary signed forcing}\\[-1pt]
+ $C_m(\tau)\sim A_m|\tau|^{-\gamma},\quad 0<\gamma<1$\quad $\Longrightarrow$\quad
+ $V_M(\Delta)\propto\Delta^{2-\gamma}$ (superdiffusive)};
+ \node[wide,fill=black!5] (abel) at (0,-1.28) {\textbf{Frozen Abel reaction-boundary response}\quad
+ $g_{\nu,D}(\tau)\propto e^{-\nu_u\tau}\tau^{-1/2}$,\quad $z=\nu_u\Delta$};
+ \node[frozen] (uv) at (-3.05,-3.30) {\textbf{UV: low $z\ll1$}\\
+ Subdiffusive local response\\
+ $V_f\propto\Delta^{1-\gamma},\quad a_u^{(\Delta)}\propto\Delta^{-\gamma}$};
+ \node[frozen] (ir) at (3.05,-3.30) {\textbf{IR: high $z\gg1$}\\
+ Relaxed, resilience-dominated sector\\
+ $V_f\sim\mathrm{const.},\quad a_u^{(\Delta)}\propto\Delta^{-1}$};
+ \node[half,dashed,fill=white,minimum height=21mm] (rates) at (-3.05,-5.62) {\textbf{Heterogeneous liquidity}\\
+ \textbf{reassessment}\\
+ Additional rate modes $d\mu(\lambda)$\\
+ $K=K_{<}+K_{>}$ at cutoff $\Lambda$};
+ \node[collective,minimum height=21mm] (cartan) at (3.05,-5.62) {\textbf{Collective translation}\\
+ Cartan tangent about relaxed profile $\Phi_*$\\
+ Neutral mode;\\ bare velocity $\dot q_c=\kappa_*m$};
+ \node[inset,fill=black!12] (rg) at (0,-8.00) {\textbf{Wilsonian coarse-graining in operational time $u$}\\
+ Integrate out fast reassessment modes;\\ retain induced corrections and slow memory\\[-1pt]
+ $\displaystyle\widehat G_{\mathrm{eff}}(s)=\frac{\kappa_*}{s[1+g_RK(s)]}$};
+ \node[inset,fill=black!12] (eff) at (0,-10.12) {\textbf{Effective intermediate regime (conditional)}\\
+ $G_{\mathrm{eff}}(\tau)\propto\tau^{-\beta_{\mathrm{eff}}}$,\quad
+ $2\beta_{\mathrm{eff}}+\gamma=1$\\
+ $V_c(\Delta)\propto\Delta$,\quad $V_c(\Delta)/\Delta\sim\mathrm{const.}$};
+ \node[inset,fill=black!5] (op) at (0,-11.87) {\textbf{Operational-time variance closure}\\
+ Frozen kernel $\Xi$ or candidate collective kernel (root and conditioning checks)};
+ \node[wide,fill=black!5] (proj) at (0,-13.51) {\textbf{Operational-to-calendar projection}\\
+ Clock $u=U(t)$ and pricing measure $\mathbf Q$; common forward--backward mechanism\\
+ Adjoint consistency: $G_t^U=(B_t^U)^\dagger$};
+ \draw[arrow] (m) -- (abel);
+ \coordinate (fork) at ($(abel.south)+(0,-.44)$);
+ \draw[pathline] (abel.south) -- (fork);
+ \draw[arrow] (fork) -| (uv.north);
+ \draw[arrow] (fork) -| (ir.north);
+ \draw[arrow] (ir) -- node[note,right] {reference field} (cartan);
+ \draw[arrow] (cartan.south) -- (rg.north -| cartan.south);
+ \draw[arrow,dashed] (rates.south) -- (rg.north -| rates.south);
+ \draw[arrow] (rg) -- (eff);
+ % Outside rails: original frozen closures remain available independently.
+ \draw[arrow] (uv.west) -- (-6.65,-3.30) |- (op.west);
+ \draw[arrow] (ir.east) -- (6.65,-3.30) |- (op.east);
+ \draw[conditional] (eff) -- (op);
+ % The projection is a different modelling layer, not an RG step.
+ \draw[densely dotted,black!65] (-6.25,-12.67) -- (6.25,-12.67);
+ \node[note,anchor=west] at (-6.15,-12.67) {operational / calendar demarcation};
+ \draw[arrow] (op) -- (proj);
+\end{tikzpicture}%
+}

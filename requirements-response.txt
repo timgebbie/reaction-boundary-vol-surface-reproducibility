@@ -1,2 +1,2 @@
 -r requirements.txt
-scipy>=1.11
+scipy==1.17.0
