@@ -415,3 +415,10 @@ The frozen variance, neutral translation mode and causal response provide the su
 | Unresolved issues | Historical archive reconciliation and the derivation of effective liquidity feedback from physical kinetics. |
 | Precision of controls | Three response and four primary offset variance classifications remain inconclusive. These classifications are retained in v2.0.0. |
 | Next gate | The next scientific work belongs to the effective field theory project. |
+
+### Full Python replay (v2.0.1 portability candidate)
+
+Use Linux Python 3.12.14 and install `requirements-response.txt`. Then run
+`python scripts/run_all_v2.py` in an extracted copy. The route includes the
+scientific tests, twelve recorded script stages, Inkscape conversion and the
+supplement build with latexmk. The historical v1 route remains available.

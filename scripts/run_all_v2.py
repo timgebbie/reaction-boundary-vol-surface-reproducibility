@@ -1,0 +1,35 @@
+"""Replay the recorded v2 scientific route from the repository root."""
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+STAGES = (
+    "run_all", "run_frozen_response", "run_translating_front",
+    "run_liquidity_feedback", "run_response_balance", "run_root_variance",
+    "run_phase_shape", "run_nonlinear_field", "check_nonlinear_speed",
+    "run_scale_window", "run_matched_refinement", "compose_readme_low_z",
+)
+SUPPLEMENT = "ReactionBoundaryVolSurface-Supplement-v2.0.0"
+
+
+def main():
+    env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1",
+               MKL_NUM_THREADS="1", MPLBACKEND="Agg")
+
+    def run(*args):
+        print(">>>", *args, flush=True)
+        subprocess.run(args, cwd=ROOT, env=env, check=True)
+
+    run(sys.executable, "-W", "error", "-m", "unittest", "discover", "-s", "tests", "-v")
+    for stage in STAGES:
+        run(sys.executable, "-W", "error", f"scripts/{stage}.py")
+    for svg in sorted((ROOT / "figures/v2").glob("*.svg")):
+        run("inkscape", str(svg), f"--export-filename={svg.with_suffix('.pdf')}")
+    run("latexmk", "-g", "-pdf", "-halt-on-error", "-outdir=supplementary-materials",
+        f"supplementary-materials/{SUPPLEMENT}.tex")
+
+
+if __name__ == "__main__":
+    main()
