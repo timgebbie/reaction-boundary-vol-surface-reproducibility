@@ -70,7 +70,7 @@ def style_3d_axes(ax):
     ax.zaxis.set_tick_params(labelsize=8, pad=2)
 
 
-def save_surface(profile, regime, m, T, vol):
+def save_surface(profile, regime, m, T, vol, *, limits=None, directory=None):
     sid = surface_id(profile, regime)
     M, TT = np.meshgrid(m, T)
     fig = plt.figure(figsize=(7.0, 5.4))
@@ -86,16 +86,26 @@ def save_surface(profile, regime, m, T, vol):
         rcount=70,
         ccount=70,
     )
+    if limits is not None:
+        lo, hi = limits
+        if not lo <= vol.min() <= vol.max() <= hi:
+            raise ValueError(f"{sid}: shared volatility limits would clip this surface")
+        ax.set(xlim=(m[0], m[-1]), ylim=(T[0], T[-1]), zlim=limits)
+        ticks = np.linspace(lo, hi, 7)
+        ax.set_zticks(ticks)
+        surf.set_clim(lo, hi)
     style_3d_axes(ax)
     ax.set_title(f"{PROFILE_LABELS[profile]} surface: {REGIME_LABELS[regime]}", fontsize=11, pad=12)
     ax.set_xlabel(r"log-moneyness $m=\ln(x/x_0)$", labelpad=8)
     ax.set_ylabel(r"maturity $T$ (years)", labelpad=8)
     ax.set_zlabel(r"projected local volatility $\sigma_{\mathrm{loc}}$", labelpad=8)
     cbar = fig.colorbar(surf, ax=ax, shrink=0.68, pad=0.08)
+    if limits is not None:
+        cbar.set_ticks(ticks)
     cbar.set_label(r"$\sigma_{\mathrm{loc}}$", fontsize=9)
     fig.tight_layout()
     for ext in ("pdf", "png"):
-        path = FIGURES_DIR / f"mpl-surface3d-{sid}-v3.{ext}"
+        path = (directory or FIGURES_DIR) / f"mpl-surface3d-{sid}-v3.{ext}"
         fig.savefig(path, dpi=220, bbox_inches="tight")
     plt.close(fig)
 

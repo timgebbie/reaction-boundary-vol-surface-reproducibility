@@ -11,7 +11,7 @@ STAGES = (
     "run_phase_shape", "run_nonlinear_field", "check_nonlinear_speed",
     "run_scale_window", "run_matched_refinement", "compose_readme_low_z",
     "reproduce_kernel_figure", "check_effective_cumulant", "render_eft_flow",
-    "run_effective_cumulant_surface",
+    "run_effective_cumulant_surface", "render_shared_structural_surfaces",
 )
 SUPPLEMENT = "ReactionBoundaryVolSurface-Supplement-v2.1.0"
 
