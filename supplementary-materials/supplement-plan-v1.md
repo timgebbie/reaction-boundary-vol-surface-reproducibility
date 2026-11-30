@@ -1,6 +1,6 @@
 # Supplement Plan v1
 
-Artefact status: Stage 11 user-review plan
+Historical Stage 11 plan for the July v0.1 supplement. The [current supplement and replay](../README.md) supersede this preparation record.
 
 ## Proposed File Name
 

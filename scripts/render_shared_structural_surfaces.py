@@ -1,4 +1,4 @@
-"""Render the six structural panels on common spatial, maturity and volatility axes."""
+"""Render the frozen and effective volatility surfaces on common log-moneyness, maturity and volatility axes."""
 from importlib import import_module
 from math import gamma, pi, sin
 

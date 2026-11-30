@@ -63,7 +63,7 @@ The translating field and distributed reassessment below are auxiliary
 extensions. Throughout the response calculations \(u\) is operational
 time. In the surface plots \(m\) denotes log-moneyness. We use \(m_u\)
 for the signed input to the moving boundary and \(r\) for a reassessment
-rate in inverse operational time.
+rate in inverse operational time. In the effective-cumulant plots of Sec.~\ref{sec:eft-surface}, $r=\lambda_{\min}/\nu_u$ denotes the dimensionless lower rate floor.
 
 The lag \(\Delta\) is measured in units of \(u\), while \(T\) in the
 structural plots is a calendar maturity in years. Both \(\nu\) and
@@ -92,6 +92,7 @@ Aligned moving zero & Increment variance, slope and variance rate & Field-root i
 Phase and shape & Signed increment covariance & Full root mobility and cross-spectral sum \\
 Nonlinear field & Measured zero, phase and displacement error & Travelling speed, compact weak test and common-input refinements \\
 Operational scales & Response exponent and conditional increments & Local derivative, matched grids and held-out predictions \\
+Common-input cumulant & Increment variance rate and its lag slope & Full spectral integral, signed component sum and positive-floor window checks \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1963,7 +1964,7 @@ Generative AI tools were used as computational and editorial assistance in
 preparing this supplementary note, including drafting explanatory text,
 organizing simulation code, and checking figure and table presentation. The
 theoretical interpretation, modelling assumptions, parameter choices, code
-outputs, and final scientific claims in the historical edition were reviewed by the author(s). The authors accepted the v1.9.0 scientific integration on 26 November 2026. This edition relates the two structural surfaces and the intermediate operational-time response to their respective variance measurements. No empirical market data are used in
+outputs, and final scientific claims in the historical edition were reviewed by the author(s). The authors accepted the v1.9.0 scientific integration on 26 November 2026. The present edition also evaluates the common-input second cumulant at fixed coefficients and compares its prescribed clock projection with the frozen structural surfaces. No empirical market data are used in
 these simulations; the figures are generated from the stated equations and
 declared parameter profiles.
 

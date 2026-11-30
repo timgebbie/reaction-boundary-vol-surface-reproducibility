@@ -1,12 +1,12 @@
 # Reproducibility Manifest
 
-Current source map for the released v1.0.0 workflow. The [baseline audit](docs/audits/baseline-v1.0.0.md) explains the relationship between the staged checksum inventory and the tagged Git files.
+From the repository root, install the [pinned response requirements](requirements-response.txt) and run `python scripts/run_all_v2.py` to replay the current supplement. The [runner](scripts/run_all_v2.py) includes the historical workflow, extension tests, figures and TeX build. The first tables below describe v1.0.0. The [baseline audit](docs/audits/baseline-v1.0.0.md) explains the relationship between the staged checksum inventory and the tagged Git files.
 
 ## Paper and software provenance
 
 The scientific paper is [Angstmann and Gebbie, arXiv:2607.05011v4](https://arxiv.org/abs/2607.05011v4). The [baseline audit](docs/audits/baseline-v1.0.0.md) records integrity checks for the archived software inputs and the historical figure workflow.
 
-## Active Configuration
+## Baseline configuration
 
 | Item | Path |
 |---|---|
@@ -15,7 +15,7 @@ The scientific paper is [Angstmann and Gebbie, arXiv:2607.05011v4](https://arxiv
 | Requirements | `requirements.txt` |
 | Figure requirements note | `config/requirements-figures-v3.txt` |
 
-## Active Scripts
+## Baseline scripts
 
 | Stage | Command | Purpose |
 |---|---|---|
@@ -24,7 +24,7 @@ The scientific paper is [Angstmann and Gebbie, arXiv:2607.05011v4](https://arxiv
 | 8 | `python scripts/05_generate_matplotlib_figures_v3.py` | preferred figure generation |
 | 9 | `python scripts/06_run_sensitivity_checks.py` | sensitivity checks |
 
-## Preferred Outputs
+## Baseline outputs
 
 | Output class | Path pattern |
 |---|---|
@@ -35,7 +35,7 @@ The scientific paper is [Angstmann and Gebbie, arXiv:2607.05011v4](https://arxiv
 | Diagnostics | `diagnostics/stage07-diagnostics-v1.*`, `diagnostics/stage09-sensitivity-checks-v1.*` |
 | Sensitivity summary | `outputs/stage09-sensitivity-summary-v1.csv` |
 
-## Status
+## Baseline status
 
 - Stage 7 diagnostics: 42 checks, 0 failures.
 - Stage 9 sensitivity checks: 19 checks, 0 failures.
@@ -96,3 +96,12 @@ The first seven extension scripts emit SVG. Their corresponding PDFs are the vec
 The [end-to-end replay](docs/audits/release-candidate-v2.0.0-rc.1.md) records the exact scientific source, environment, execution order and measured discrepancies. Build the [candidate supplement](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0-rc.1.tex) using the regenerated structural PDFs, the seven vector conversions and the directly generated regime-map PDF. The numerical configuration is that of the accepted v1.9.0 checkpoint.
 
 The [v2.0.0 source](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.tex) and [compiled supplement](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.0.0.pdf) promote the replayed equations, figures and algorithms to the accepted milestone. Use the preceding build command with the v2.0.0 filename. [Release notes](RELEASE-NOTES-v2.0.0.md)
+
+
+## Effective-kernel extension on main
+
+| Output | Generator | Evidence |
+|---|---|---|
+| Matched kernel and its colour and monochrome figures | [Coordinate check](scripts/reproduce_kernel_figure.py) · [TikZ rendering](scripts/render_eft_flow.py) | [Cumulant and response audit](docs/audits/effective-kernel-v2.1.0.md) |
+| Operational-lag and rate-floor diagnostic | [Surface and README panels](scripts/run_effective_cumulant_surface.py) · [Independent ideal calculation](scripts/check_effective_cumulant.py) | [Positive floors](outputs/v2/effective-cumulant-surface.csv) · [Zero floor](outputs/v2/effective-cumulant-ideal.csv) · [Windows](outputs/v2/effective-cumulant-windows.csv) |
+| Comparable projected volatility | [Shared-axis renderer](scripts/render_shared_structural_surfaces.py) | [Projected grid](outputs/v2/eft-projected-volatility.csv) · [Surface figures](figures/v2/structural) |

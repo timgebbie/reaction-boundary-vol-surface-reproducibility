@@ -1,4 +1,4 @@
-"""Render the README diagram from the supplement's TikZ source."""
+"""Render the flow diagram and both kernel figure editions from their TikZ sources."""
 from pathlib import Path
 import subprocess
 import tempfile
