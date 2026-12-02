@@ -101,6 +101,8 @@ Both pairs show the **frozen** boundary at a prescribed operational resolution. 
 
 **Figure 3. Candidate EFT volatility, $\sigma_{\mathrm{EFT}}^{\mathrm{cand}}(m,T)$.** The height is $\sqrt{U'(T) \Xi_{\mathrm{EFT}}}$, the square root of the product of the activity rate and the full operational increment variance rate. Figure 3 uses the combined high-<i>z</i> state profile from Figure 1 and fixes the dimensionless slow-rate floor at $r=10^{-6}$. All three volatility surfaces use the same axes, volatility units and colour limits. At these states the local operational lag-variance exponent is 0.183–0.229. At the centre the frozen, collective and signed cross terms supply 70.89%, 11.19% and 17.92% of the full variance rate. [Python](scripts/render_shared_structural_surfaces.py) · [Plotted values](outputs/v2/eft-projected-volatility.csv)
 
+**Same book at a longer observation lag.** At lag 100 the collective channel supplies 88.85–93.26% of the rate and the local full variance exponent is 0.931–0.970. At fixed dimensionless feedback, mobility and floor, resilience sensitivity turns positive across this window. Holding their physical values fixed gives a small negative elasticity. The paired comparison uses a common 0.2–1.6 volatility axis so that both lags are visible. [Two-lag figure](figures/v2/structural/eft-lag-comparison.pdf) · [G02 supplement and controls](docs/audits/effective-surface-G02.md)
+
 ## Current situation: v2.1.0 on main
 
 The v2.1.0 supplement compares three volatility surfaces on common axes. Figure 4 tests how long the underlying common-input variance rate stays approximately constant at positive reassessment-rate floors. The v2.0.1 portability patch supplies the pinned numerical environment and complete replay command.
@@ -199,7 +201,7 @@ cd reaction-boundary-vol-surface-reproducibility
 git checkout v2.1.0
 ```
 
-The G01 extension is on `main`. Use `git switch main` to include its accuracy, resolution and independent-check tables in the full replay.
+The G01 and G02 extensions are on `main`. Use `git switch main` to include the frozen accuracy tables and effective-surface comparison in the full replay.
 
 The scientific source used for the historical v2.0.0 replay is pinned at [`a3c4eab`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/commit/a3c4eab3290c4de4ea36e0eb7476bc0aa8d6ce4e). Its accepted companion is pinned at [`8aee853`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/tree/8aee853482fced712fbe543a2093f2449e4ad603). For the v2.0.0 source and companion, use tag `v2.0.0` or the versioned release bundle. For the accepted v1.7.0 calculation, use commit `f83f8690c45505b5f73cbc9a2a707dc88d0faf32`. For the original published surfaces alone, use the same repository at tag `v1.0.0`.
 
@@ -439,4 +441,4 @@ The frozen variance, neutral translation mode and causal response provide the su
 | Accepted evidence | Historical surface replay, independent frozen-variance comparison, translating spectrum and aligned-root residual, independent causal-response and shell-reduction checks, the matched and offset balance measurements, and the independent moving-zero variance. The signed phase–shape decomposition agrees with the cross-spectral comparison. See the version table. |
 | Unresolved issues | Historical archive reconciliation and the derivation of effective liquidity feedback from physical kinetics. |
 | Precision of controls | Three response and four primary offset variance classifications remain inconclusive. These classifications are retained in v2.0.0. |
-| Next gate | G01 frozen accuracy and resolution results are available for review. G02 begins after acceptance. |
+| Next gate | G01 accepted. The G02 structural comparison and conditional resilience tests are ready for review. |

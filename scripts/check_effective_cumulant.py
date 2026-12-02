@@ -1,7 +1,10 @@
 """Dimensionless common-input kernel audit with two-sided angular PSD S_m=|w|^(gamma-1)."""
 from math import log, pi, sin, sqrt
 from scipy.integrate import quad
-from reproduce_kernel_figure import B, G, K, collective
+if __package__:
+    from .reproduce_kernel_figure import B, G, K, collective
+else:
+    from reproduce_kernel_figure import B, G, K, collective
 
 GAMMA = 0.55
 

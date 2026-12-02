@@ -11,6 +11,7 @@ All paths are relative to the repository root. The full computational route is `
 | README Figure 4 and supplement lag–floor diagnostics | `outputs/v2/effective-cumulant-{surface,ideal,windows}.csv` | `scripts/run_effective_cumulant_surface.py` evaluates the components, tests the lag intervals and renders the heatmap, contours and three-dimensional diagnostic. |
 | Operational regime map | `outputs/v2/response-surface.csv`, aligned-root and conditional-history calculations | `scripts/run_scale_window.py` |
 | Supplement crossover, translation, feedback, balance, root variance, phase–shape and nonlinear panels | Per-experiment tables under `outputs/v2/` | Respectively `run_frozen_response.py`, `run_translating_front.py`, `run_liquidity_feedback.py`, `run_response_balance.py`, `run_root_variance.py`, `run_phase_shape.py`, `run_nonlinear_field.py` under `scripts/`. The full runner converts their SVGs to PDF. |
+| Two-lag structural comparison (G02) | `outputs/v2/eft-structural-components.csv` and `outputs/v2/eft-in-window-volatility.csv` | `scripts/run_effective_surface_audit.py` reproduces the released lag-1 grid and renders both lags on shared absolute axes. |
 | State-flow and kernel diagrams | `figures/operational-eft-flow.tex` and the two effective-kernel TikZ sources | `scripts/reproduce_kernel_figure.py` verifies kernel coordinates. `scripts/render_eft_flow.py` builds the diagram assets. |
 
 ## Manuscript provenance
