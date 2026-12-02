@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,amsmath}
+\usepackage[margin=0.95in]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\begin{document}
+{\Large\bfseries Accuracy of the frozen reaction-boundary response}\par
+Computational supplement addendum, G01 \hfill 2 December 2026
+
+\section*{Accuracy on the structural profiles}
+At fixed operational lag $\Delta$, the frozen surface uses the stationary
+unconditional variance rate $R=V_f(\Delta)/\Delta$. We compare three
+evaluations with $A_m=D=\mathcal L=1$: the leading branch $R_a$, the full
+zero-cutoff crossover $R_0=\Delta^{-\gamma}\mathcal F_\gamma(\nu\Delta)$
+and the finite-cutoff rate $R_\tau$ with both the kernel and input covariance
+regularised as in manuscript Appendix A. Signed rate error is $R_a/R_0-1$
+for branch accuracy, and $R_0/R_\tau-1$ for removing the cutoff. At a shared
+activity rate, the relative error of the projected volatility is the square
+root of the rate ratio minus one.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+ & \multicolumn{2}{c}{Branch rate excess over $R_0$ (\%)} &
+ \multicolumn{2}{c}{Centre at $z=10$ (\%)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$\gamma$ & Low-$z$ profile & High-$z$ profile & Rate excess & Volatility excess\\
+\midrule
+0.30 & 0.35--0.76 & 37.66--48.93 & 42.78 & 19.49\\
+0.55 & 0.13--0.31 & 7.19--10.37  & 8.61 & 4.22\\
+0.80 & 0.04--0.10 & 0.76--1.26   & 0.98 & 0.49\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The ranges cover all 121 moneyness states $m\in[-0.3,0.3]$ of the two
+released response profiles, $z=0.05 e^m$ and $10e^m$, at $\Delta=1$.
+On the high-$z$ profile, the counts within 10\% in rate are respectively
+0, 109 and 121 of 121. Across the wider sampled marker and skew ranges
+the largest branch error against $R_0$ is 83.97\% at $\gamma=0.30$,
+$z=5e^{-0.6}\simeq 2.744$. The largest low-$z$ error is 2.62\% at the
+same exponent and $z=0.1e^{0.6}\simeq0.1822$.
+
+\textbf{Finite cutoff.} At $m=0$, $z=10$, $\gamma=0.55$, the rates are
+$R_a=0.633575$, $R_0=0.583340$ and $R_{0.001}=0.289152$.
+The branch error against the crossover is 8.61\%, whereas its excess over
+the finite-cutoff rate is 119.12\% (48.03\% in volatility).
+These ratios measure different approximations. At $\tau_0=0.08$ the same
+point has $\nu\tau_0=0.8$ and lies outside strong cutoff separation.
+At the most extreme sampled high-$z$ state $\nu\tau_0=3.64$.
+The shifted kernel itself carries $e^{-\nu\tau_0}$ in amplitude.
+Relative errors there can become very large against a small physical rate.
+Both cutoffs are sensitivity controls from the historical quadrature grid.
+
+\newpage
+\section*{Resolution, identifiability and verification}
+At fixed $z$, $d\log R_0/d\log\Delta=-\gamma$; keeping $z$ fixed requires
+$\nu=z/\Delta$. At fixed physical resilience, the slope is
+$-\gamma+z\mathcal F_\gamma'(z)/\mathcal F_\gamma(z)$.
+Doubling $\Delta$ from one to two at the high-$z$ centre,
+$\gamma=0.55$, gives $R_0(2)/R_0(1)=0.68302$ at fixed $z$ and
+$0.51375$ at fixed $\nu=10$. Holding the physical cutoff
+$\tau_0=0.001$ in both experiments gives the corresponding
+finite-cutoff ratios 0.80502 and 0.52185. Each comparison uses the
+same cutoff at both lags. The historical figures use the declared single
+resolution across maturities.
+
+The plotted variance has the form $\alpha(T) B(m)$. A common activity
+factor cancels from state ratios. At a given resolution, replacing
+$\mathcal L(m)$ by $c\mathcal L(m)$ and $A_{\rm eff}(m)$ by
+$c^2 A_{\rm eff}(m)$ preserves all heights. The isolated profiles test
+individual response channels under prescribed controls. The surface alone
+cannot identify forcing and liquidity slope separately.
+
+\textbf{Scope of the structural figures.} The high-$z$ frozen figure uses
+an unconditional stationary increment. In the Gaussian tangent system
+$\operatorname{Var}(\Delta Y\mid Y)=V_\Delta(1-V_\Delta/(4V_Y))$;
+at saturation the conditional variance tends to $V_Y$ while $V_\Delta$
+tends to $2V_Y$. For README Figure~3, at the same structural resolution
+and $r=10^{-6}$, the full common-input candidate has fixed-state lag
+exponent 0.183--0.229. At $m=0$ the frozen, collective and signed cross
+terms account for 70.89\%, 11.19\% and 17.92\% of the variance rate.
+A collective scaling window, conditioning and a pricing-measure clock
+projection each require their own evidence.
+
+\textbf{Numerical checks.} With $K_0$ the modified Bessel function, the
+zero-cutoff time-domain check uses the Abel kernel autocorrelation and
+\[
+\mathcal F_\gamma(z)=\frac{z^{\gamma-1}}{2\pi}
+\int_0^\infty K_0(h)\big[2h^{-\gamma}-|h-z|^{-\gamma}
+ -(h+z)^{-\gamma}\big]\,dh.
+\]
+The integral is truncated at $h=100$ on this grid ($z\le45.56$).
+Splitting at $h=z$ and integrating in $|h-z|^{1-\gamma}$ resolves the
+cusp. At 18 exponent--lag pairs the maximum time--frequency relative
+difference is $1.71\times10^{-10}$ or less. For 36 finite-cutoff cases
+the independent time covariance and the refined spectral calculation
+each agree with the default spectrum within $1.12\times10^{-11}$.
+These bounds cover the checked points.
+
+\textbf{Replay.} From the repository root run
+\texttt{python scripts/run\_frozen\_accuracy.py}. The three CSV files in
+\texttt{outputs/v2/} give the accuracy grid, the two lag sweeps and the
+independent quadratures. The complete runner includes this calculation.
+\end{document}

@@ -6,7 +6,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = (
-    "run_all", "run_frozen_response", "run_translating_front",
+    "run_all", "run_frozen_response", "run_frozen_accuracy", "run_translating_front",
     "run_liquidity_feedback", "run_response_balance", "run_root_variance",
     "run_phase_shape", "run_nonlinear_field", "check_nonlinear_speed",
     "run_scale_window", "run_matched_refinement", "compose_readme_low_z",
@@ -30,7 +30,8 @@ def main():
     for svg in sorted((ROOT / "figures/v2").glob("*.svg")):
         run("inkscape", str(svg), f"--export-filename={svg.with_suffix('.pdf')}")
     run("latexmk", "-g", "-pdf", "-halt-on-error", "-outdir=supplementary-materials",
-        f"supplementary-materials/{SUPPLEMENT}.tex")
+        f"supplementary-materials/{SUPPLEMENT}.tex",
+        "supplementary-materials/Frozen-response-accuracy-G01.tex")
 
 
 if __name__ == "__main__":

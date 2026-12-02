@@ -18,6 +18,10 @@ This repository is a quantitative-finance reproducibility bundle. Its purpose is
 
 **Figure. The intermediate response window of the aligned translating boundary.** Panel A shows the displacement-response exponent $`\beta_{\mathrm{eff}}`$ against operational lag $`z=\nu\Delta`$ and the slowest reassessment rate $`r_{\min}/\nu`$. The diagonal $`r_{\min}\Delta=1`$ marks one relaxation time of the slowest mode. Panel B tests the response against an independent measurement of the moving zero. Across lags 32–320, the variance-slope envelope is 0.937–1.073 at the reference rate floor and rises to 1.285–1.584 when the slowest relaxation enters the window. Panel C measures the dependence between earlier and later prices after conditioning on the present price, at equal operational-time separations. The reference case combines approximately linear variance growth with little residual price memory on the tested scales. A Markov description of the nonlinear zero remains open. [Supplement §§16.1–16.2](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.1.0.tex#L1489) · [Vector figure](figures/v2/scale-window.pdf)
 
+## Frozen-response accuracy on main
+
+The G01 comparison measures the accuracy of the low- and high-$z$ branches over the historical structural profiles. At the centre of the high-$z$ profile ($z=10$), the leading branch exceeds the full zero-cutoff variance rate by 42.78%, 8.61% and 0.98% for $\gamma=0.30,0.55,0.80$. At $\gamma=0.55$, doubling the observation lag gives a zero-cutoff rate ratio of 0.6830 at fixed $z$ and 0.5138 at fixed physical resilience. Finite-cutoff comparisons use the regularised kernel and forcing covariance. [Scientific addendum](supplementary-materials/Frozen-response-accuracy-G01.pdf) · [Grid design, errors and replay](docs/audits/frozen-accuracy-G01.md)
+
 ## The physics
 
 ### 1. From the structural surfaces to the frozen variance (v1.0.0–v1.1.0)
@@ -194,6 +198,8 @@ cd reaction-boundary-vol-surface-reproducibility
 # Reproduce the tagged scientific baseline.
 git checkout v2.1.0
 ```
+
+The G01 extension is on `main`. Use `git switch main` to include its accuracy, resolution and independent-check tables in the full replay.
 
 The scientific source used for the historical v2.0.0 replay is pinned at [`a3c4eab`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/commit/a3c4eab3290c4de4ea36e0eb7476bc0aa8d6ce4e). Its accepted companion is pinned at [`8aee853`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/tree/8aee853482fced712fbe543a2093f2449e4ad603). For the v2.0.0 source and companion, use tag `v2.0.0` or the versioned release bundle. For the accepted v1.7.0 calculation, use commit `f83f8690c45505b5f73cbc9a2a707dc88d0faf32`. For the original published surfaces alone, use the same repository at tag `v1.0.0`.
 
@@ -381,7 +387,7 @@ The supplement, the paper revision and the deposited archive retain their own id
 
 ## DOI, citation, and license
 
-The v2.0.0 software citation is available in [CITATION.cff](CITATION.cff). ZivaHub records the historical v1.0.0 software deposit at
+The v2.1.0 software citation is available in [CITATION.cff](CITATION.cff). ZivaHub records the historical v1.0.0 software deposit at
 
 https://doi.org/10.25375/uct.32936867
 
@@ -433,4 +439,4 @@ The frozen variance, neutral translation mode and causal response provide the su
 | Accepted evidence | Historical surface replay, independent frozen-variance comparison, translating spectrum and aligned-root residual, independent causal-response and shell-reduction checks, the matched and offset balance measurements, and the independent moving-zero variance. The signed phase–shape decomposition agrees with the cross-spectral comparison. See the version table. |
 | Unresolved issues | Historical archive reconciliation and the derivation of effective liquidity feedback from physical kinetics. |
 | Precision of controls | Three response and four primary offset variance classifications remain inconclusive. These classifications are retained in v2.0.0. |
-| Next gate | G00 accepted. Evaluate frozen asymptotic accuracy and resolution sensitivity at G01. |
+| Next gate | G01 frozen accuracy and resolution results are available for review. G02 begins after acceptance. |
