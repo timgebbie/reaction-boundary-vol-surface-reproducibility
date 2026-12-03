@@ -1,6 +1,6 @@
 # Reaction-boundary volatility surface reproducibility bundle
 
-Current work on `main` · v2.2.0 candidate · Tagged scientific baseline v2.1.0
+**v2.2.0 release tree** · Finite-resolution accuracy, collective scaling and nonlinear estimator audit · [Release notes](RELEASE-NOTES-v2.2.0.md)
 
 Supplementary code and materials for:
 
@@ -8,7 +8,7 @@ Supplementary code and materials for:
 
 The post-release audit uses the [v3.0.5 manuscript provenance and figure inventory](figure-table-manifest.md#manuscript-provenance). The consolidated mathematical and computational supplement follows the frozen-boundary calculation through the translating zero, its response to liquidity reassessment and the variance of its increments. Section 16 tests the operational-scale regime map and conditional price memory. Appendix C brings together the frozen-branch errors, the two-lag common-input surface and the paired nonlinear estimator study. Section 8 and Appendix B connect the effective second cumulant to the three volatility surfaces and the lag–rate-floor diagnostic.
 
-> [Current computational supplement (v2.2.0 candidate, PDF)](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.2.0-candidate.pdf)
+> [Current computational supplement (v2.2.0, PDF)](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.2.0.pdf)
 
 The principal observable is the finite-resolution second cumulant of the reaction boundary in operational time. The structural surfaces multiply a prescribed activity by an operational variance rate and display its square root. Interpreting that quantity as a local pricing volatility requires a state-conditioned law under the pricing measure and a clock projection consistent with the forward and backward equations.
 
@@ -199,7 +199,7 @@ The historical Windows author run used Python 3.13.9. The November replay and v1
 ```bash
 git clone https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility.git
 cd reaction-boundary-vol-surface-reproducibility
-# Current G01–G04 audit and candidate supplement.
+# Current audit and computational supplement.
 git switch main
 ```
 
@@ -351,7 +351,7 @@ Development proceeds on `main`. Accepted checkpoints can receive immutable versi
 
 | Version | Repository status | Source and evidence |
 |---|---|---|
-| v2.2.0 candidate | G01–G03 accepted on `main`. G04 ready for review. | [Accuracy](docs/audits/frozen-accuracy-G01.md) · [Common-input surface](docs/audits/effective-surface-G02.md) · [Nonlinear estimator](docs/audits/nonlinear-estimator-G03.md) · [Reproducibility](docs/audits/reproducibility-G04.md) |
+| v2.2.0 | G01–G04 accepted. [G05 release materials](RELEASE-NOTES-v2.2.0.md). | [Accuracy](docs/audits/frozen-accuracy-G01.md) · [Common-input surface](docs/audits/effective-surface-G02.md) · [Nonlinear estimator](docs/audits/nonlinear-estimator-G03.md) · [Reproducibility](docs/audits/reproducibility-G04.md) |
 | v2.1.0 | Immutable tag at [`deb1295`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/tree/v2.1.0) | [`65ecd56`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/commit/65ecd56dbcbdd6419a1ae3f5e05a222008a164cf) (Figure 4) · [Scientific checks](docs/audits/effective-kernel-v2.1.0.md) |
 | v2.0.1 | Portability patch on `main`; untagged | [`75d9567`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/commit/75d95672dc518978774eb7ed2eb49b765bec3d6f) · [Finite-cutoff implementation](functions/frozen_response.py) |
 | v2.0.0 | Immutable tag and published GitHub release | [GitHub release](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/releases/tag/v2.0.0) · [`a6ea1f7`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/commit/a6ea1f7f8d7de88afea2ed06475fc4f634e25338) · [Release notes](RELEASE-NOTES-v2.0.0.md) |
@@ -380,7 +380,7 @@ The supplement, the paper revision and the deposited archive retain their own id
 
 ## DOI, citation, and license
 
-The v2.1.0 software citation is available in [CITATION.cff](CITATION.cff). ZivaHub records the historical v1.0.0 software deposit at
+The v2.2.0 software citation is available in [CITATION.cff](CITATION.cff). ZivaHub records the historical v1.0.0 software deposit at
 
 https://doi.org/10.25375/uct.32936867
 
@@ -391,7 +391,7 @@ Gebbie, Tim and Angstmann, Chris (2026). *Reaction-boundary volatility surface r
 | Item | Value |
 |---|---|
 | Associated paper | [arXiv:2607.05011v4](https://arxiv.org/abs/2607.05011v4) |
-| Current candidate companion | [PDF](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.2.0-candidate.pdf) · [TeX](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.2.0-candidate.tex) |
+| Current companion v2.2.0 | [PDF](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.2.0.pdf) · [TeX](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.2.0.tex) |
 | Tagged companion v2.1.0 | [PDF](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.1.0.pdf) · [TeX](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.1.0.tex) |
 | Historical supplement v0.1 | [ReactionBoundaryVolSurface-Supplement-v0.1.pdf](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v0.1.pdf) |
 | Translating-front supplement v1.2.0 | [PDF](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v1.2.0.pdf) · [TeX](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v1.2.0.tex) |
@@ -428,9 +428,9 @@ The frozen variance, neutral translation mode and causal response provide the su
 
 | Decision record | Current position |
 |---|---|
-| Current situation | The tagged v2.1.0 baseline includes the common-input cumulant, comparable projected volatility and positive-floor window tests. |
+| Current situation | The v2.2.0 tree adds quantitative accuracy bounds, a two-lag comparison and a nonlinear estimator audit to the immutable v2.1.0 baseline. |
 | Future situation | The subsequent EFT project addresses nonlinear diffusion, price-only Markov closure and a state-conditioned surface. |
 | Accepted evidence | Historical surface replay, independent frozen-variance comparison, translating spectrum and aligned-root residual, independent causal-response and shell-reduction checks, the matched and offset balance measurements, and the independent moving-zero variance. The signed phase–shape decomposition agrees with the cross-spectral comparison. See the version table. |
 | Unresolved issues | Historical archive reconciliation and the derivation of effective liquidity feedback from physical kinetics. |
 | Precision of controls | Three response and four primary offset variance classifications remain inconclusive. These classifications are retained in v2.0.0. |
-| Next gate | G03 accepted. G04 documentation, provenance and portability checks are ready for review. G05 covers the release archive and tagging decision. |
+| Next gate | G05 tests the exact release archive. The tagging decision uses the commit and checksum in the replay receipt. |

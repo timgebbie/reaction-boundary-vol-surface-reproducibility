@@ -1,6 +1,6 @@
 # DOI, citation, and license information
 
-The accepted v2.0.0 edition is documented in the [release notes](RELEASE-NOTES-v2.0.0.md). The DOI below identifies the historical v1.0.0 software deposit.
+The [v2.2.0 release notes](RELEASE-NOTES-v2.2.0.md) describe this software edition. The [v2.0.0 notes](RELEASE-NOTES-v2.0.0.md) document the earlier milestone. The DOI below identifies the historical v1.0.0 software deposit.
 
 ZivaHub records the staged software archive. The GitHub tag identifies the released repository tree.
 

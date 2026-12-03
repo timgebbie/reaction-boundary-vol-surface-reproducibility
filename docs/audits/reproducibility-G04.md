@@ -1,6 +1,6 @@
 # G04 · Reproducibility and manuscript provenance
 
-The v2.2.0 candidate companion brings the accepted G01–G03 results into Appendix C. Figure 19 compares two observation lags on the same common-input book. The original short-path results in §16 now identify their within-path estimator. The abstract and appendix give the longer-path result and its uncertainty. [Candidate PDF](../../supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.2.0-candidate.pdf) · [TeX source](../../supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.2.0-candidate.tex)
+The v2.2.0 candidate companion brings the accepted G01–G03 results into Appendix C. Figure 19 compares two observation lags on the same common-input book. The original short-path results in §16 now identify their within-path estimator. The abstract and appendix give the longer-path result and its uncertainty. [Candidate PDF](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/blob/f13274467ab3cc9d5e95443f684c0e02189a4306/supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.2.0-candidate.pdf) · [TeX source](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/blob/f13274467ab3cc9d5e95443f684c0e02189a4306/supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.2.0-candidate.tex)
 
 ## Provenance and scientific interpretation
 

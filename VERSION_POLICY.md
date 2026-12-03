@@ -10,7 +10,7 @@ An accepted, reproducible checkpoint may receive an immutable version tag after 
 
 ## Post-v2.1.0 audit
 
-G01–G03 add independent comparisons, a second operational-lag surface and a nonlinear estimator study. These substantive extensions motivate the v2.2.0 candidate. The candidate supplement is the working companion on main. The v2.1.0 citation and tag identify the published baseline. G05 will assess the final archive with its release materials and complete replay before an acceptance and tagging decision.
+G01–G03 add independent comparisons, a second operational-lag surface and a nonlinear estimator study. These substantive extensions share one minor version, v2.2.0. The [release notes](RELEASE-NOTES-v2.2.0.md) identify its scientific scope and archive verification procedure. The v2.1.0 tag identifies the historical baseline. G05 records the tested commit and archive digest before acceptance and tagging.
 
 ## Evidence and configuration
 

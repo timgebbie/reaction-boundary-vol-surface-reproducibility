@@ -14,7 +14,7 @@ STAGES = (
     "reproduce_kernel_figure", "check_effective_cumulant", "render_eft_flow",
     "run_effective_cumulant_surface", "render_shared_structural_surfaces", "run_effective_surface_audit",
 )
-SUPPLEMENT = "ReactionBoundaryVolSurface-Supplement-v2.2.0-candidate"
+SUPPLEMENT = "ReactionBoundaryVolSurface-Supplement-v2.2.0"
 
 
 def main():

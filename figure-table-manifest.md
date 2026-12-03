@@ -14,7 +14,7 @@ All paths are relative to the repository root. The full computational route is `
 | Two-lag structural comparison (G02) | `outputs/v2/eft-structural-components.csv` and `outputs/v2/eft-in-window-volatility.csv` | `scripts/run_effective_surface_audit.py` reproduces the released lag-1 grid and renders both lags on shared absolute axes. |
 | State-flow and kernel diagrams | `figures/operational-eft-flow.tex` and the two effective-kernel TikZ sources | `scripts/reproduce_kernel_figure.py` verifies kernel coordinates. `scripts/render_eft_flow.py` builds the diagram assets. |
 
-The v2.2.0 candidate companion uses the G02 comparison as Figure 19. Its Appendix C tables and numerical statements draw on the [G01–G03 calculation records](reproducibility-manifest.md#post-v210-scientific-audit). The G03 estimator audit produces tables.
+The v2.2.0 companion uses the G02 comparison as Figure 19. Its Appendix C tables and numerical statements draw on the [G01–G03 calculation records](reproducibility-manifest.md#post-v210-scientific-audit). The G03 estimator audit produces tables.
 
 ## Manuscript provenance
 
