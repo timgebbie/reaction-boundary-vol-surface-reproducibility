@@ -11,6 +11,7 @@ import json
 import sys
 from pathlib import Path
 
+import matplotlib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from reportlab.lib import colors
@@ -19,7 +20,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+OUTPUT_ROOT = PROJECT_ROOT / "local-output" / "legacy-figures"
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from functions.structural_profiles import PROFILE_NAMES
@@ -27,14 +29,14 @@ from functions.vol_surface_kernel import projected_variance_surface, projected_v
 
 
 CONFIG_PATH = PROJECT_ROOT / "config" / "profile-definitions-v1.json"
-FIGURES_DIR = PROJECT_ROOT / "figures"
-RAW_OUTPUTS_DIR = PROJECT_ROOT / "raw-outputs"
-OUTPUTS_DIR = PROJECT_ROOT / "outputs"
-CAPTIONS_DIR = PROJECT_ROOT / "captions"
-DIAGNOSTICS_DIR = PROJECT_ROOT / "diagnostics" / "render-checks"
+FIGURES_DIR = OUTPUT_ROOT / "figures"
+RAW_OUTPUTS_DIR = OUTPUT_ROOT / "raw-outputs"
+OUTPUTS_DIR = OUTPUT_ROOT / "outputs"
+CAPTIONS_DIR = OUTPUT_ROOT / "captions"
+DIAGNOSTICS_DIR = OUTPUT_ROOT / "diagnostics" / "render-checks"
 
-FONT_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-FONT_BOLD_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+FONT_PATH = str(Path(matplotlib.get_data_path()) / "fonts" / "ttf" / "DejaVuSans.ttf")
+FONT_BOLD_PATH = str(Path(matplotlib.get_data_path()) / "fonts" / "ttf" / "DejaVuSans-Bold.ttf")
 FONT_REGULAR = "DejaVuSans"
 FONT_BOLD = "DejaVuSans-Bold"
 pdfmetrics.registerFont(TTFont(FONT_REGULAR, FONT_PATH))
@@ -320,7 +322,7 @@ def write_summary(profile, regime, m, T, variance, volatility):
 
 def main():
     for directory in (FIGURES_DIR, RAW_OUTPUTS_DIR, OUTPUTS_DIR, CAPTIONS_DIR, DIAGNOSTICS_DIR):
-        directory.mkdir(exist_ok=True)
+        directory.mkdir(parents=True, exist_ok=True)
     config = load_config()
     params = config["baseline"]
     m, T = planned_grid(config)
@@ -353,15 +355,15 @@ def main():
                     {
                         "output_id": f"{kind}-{sid}-v2",
                         "type": "figure",
-                        "filename": str(filename.relative_to(PROJECT_ROOT)),
-                        "script": "scripts/04_generate_refined_figures_v2.py",
+                        "filename": str(filename.relative_to(OUTPUT_ROOT)),
+                        "script": "provenance/legacy-scripts/04_generate_refined_figures_v2.py",
                         "config": "config/profile-definitions-v1.json",
-                        "caption": str(caption_path.relative_to(PROJECT_ROOT)),
+                        "caption": str(caption_path.relative_to(OUTPUT_ROOT)),
                         "status": "refined figure draft",
                     }
                 )
 
-    manifest_path = PROJECT_ROOT / "figure-table-manifest-v2-addendum.md"
+    manifest_path = OUTPUT_ROOT / "figure-table-manifest-v2-addendum.md"
     with manifest_path.open("w", encoding="utf-8") as fh:
         fh.write("# Figure-Table Manifest v2 Addendum\n\n")
         fh.write("Artefact status: refined figure manifest draft\n\n")

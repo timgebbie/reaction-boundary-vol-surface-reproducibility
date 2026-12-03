@@ -11,6 +11,7 @@ import json
 import sys
 from pathlib import Path
 
+import matplotlib
 import numpy as np
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import landscape, letter
@@ -18,7 +19,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+OUTPUT_ROOT = PROJECT_ROOT / "local-output" / "legacy-figures"
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from functions.structural_profiles import PROFILE_NAMES
@@ -26,11 +28,11 @@ from functions.vol_surface_kernel import projected_variance_surface, projected_v
 
 
 CONFIG_PATH = PROJECT_ROOT / "config" / "profile-definitions-v1.json"
-FIGURES_DIR = PROJECT_ROOT / "figures"
-OUTPUTS_DIR = PROJECT_ROOT / "outputs"
-RAW_OUTPUTS_DIR = PROJECT_ROOT / "raw-outputs"
-CAPTIONS_DIR = PROJECT_ROOT / "captions"
-DIAGNOSTICS_DIR = PROJECT_ROOT / "diagnostics"
+FIGURES_DIR = OUTPUT_ROOT / "figures"
+OUTPUTS_DIR = OUTPUT_ROOT / "outputs"
+RAW_OUTPUTS_DIR = OUTPUT_ROOT / "raw-outputs"
+CAPTIONS_DIR = OUTPUT_ROOT / "captions"
+DIAGNOSTICS_DIR = OUTPUT_ROOT / "diagnostics"
 
 
 PROFILE_LABELS = {
@@ -54,8 +56,8 @@ VIRIDIS_STOPS = [
 
 FONT_REGULAR = "DejaVuSans"
 FONT_BOLD = "DejaVuSans-Bold"
-pdfmetrics.registerFont(TTFont(FONT_REGULAR, "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"))
-pdfmetrics.registerFont(TTFont(FONT_BOLD, "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"))
+pdfmetrics.registerFont(TTFont(FONT_REGULAR, str(Path(matplotlib.get_data_path()) / "fonts" / "ttf" / "DejaVuSans.ttf")))
+pdfmetrics.registerFont(TTFont(FONT_BOLD, str(Path(matplotlib.get_data_path()) / "fonts" / "ttf" / "DejaVuSans-Bold.ttf")))
 
 
 def load_config():
@@ -264,7 +266,7 @@ def make_figure(profile, regime, m, T, volatility):
 
 def main():
     for directory in (FIGURES_DIR, OUTPUTS_DIR, RAW_OUTPUTS_DIR, CAPTIONS_DIR, DIAGNOSTICS_DIR):
-        directory.mkdir(exist_ok=True)
+        directory.mkdir(parents=True, exist_ok=True)
 
     config = load_config()
     params = config["baseline"]
@@ -315,8 +317,8 @@ def main():
                 caption_text(
                     profile,
                     regime,
-                    figure_path.relative_to(PROJECT_ROOT),
-                    npz_path.relative_to(PROJECT_ROOT),
+                    figure_path.relative_to(OUTPUT_ROOT),
+                    npz_path.relative_to(OUTPUT_ROOT),
                 ),
                 encoding="utf-8",
             )
@@ -325,11 +327,11 @@ def main():
                 {
                     "output_id": sid,
                     "type": "figure",
-                    "final_filename": str(figure_path.relative_to(PROJECT_ROOT)),
-                    "script": "scripts/02_generate_surfaces.py",
+                    "final_filename": str(figure_path.relative_to(OUTPUT_ROOT)),
+                    "script": "provenance/legacy-scripts/02_generate_surfaces.py",
                     "config": "config/profile-definitions-v1.json",
-                    "run_command": "python scripts/02_generate_surfaces.py",
-                    "caption": str(caption_path.relative_to(PROJECT_ROOT)),
+                    "run_command": "python provenance/legacy-scripts/02_generate_surfaces.py",
+                    "caption": str(caption_path.relative_to(OUTPUT_ROOT)),
                     "status": "figure draft",
                 }
             )
@@ -338,16 +340,16 @@ def main():
                     "output_id": sid,
                     "profile": profile,
                     "regime": regime,
-                    "figure": str(figure_path.relative_to(PROJECT_ROOT)),
-                    "raw_output": str(npz_path.relative_to(PROJECT_ROOT)),
-                    "summary_output": str(summary_path.relative_to(PROJECT_ROOT)),
-                    "caption": str(caption_path.relative_to(PROJECT_ROOT)),
+                    "figure": str(figure_path.relative_to(OUTPUT_ROOT)),
+                    "raw_output": str(npz_path.relative_to(OUTPUT_ROOT)),
+                    "summary_output": str(summary_path.relative_to(OUTPUT_ROOT)),
+                    "caption": str(caption_path.relative_to(OUTPUT_ROOT)),
                     "diagnostic_status": "Stage 7 diagnostics verified",
                     "interpretation_status": "not interpreted",
                 }
             )
 
-    manifest_path = PROJECT_ROOT / "figure-table-manifest.md"
+    manifest_path = OUTPUT_ROOT / "figure-table-manifest.md"
     with manifest_path.open("w", encoding="utf-8") as fh:
         fh.write("# Figure-Table Manifest\n\n")
         fh.write("Artefact status: figure/table manifest draft\n\n")
@@ -360,7 +362,7 @@ def main():
                 f"{row['caption']} | {row['status']} |\n"
             )
 
-    provenance_path = PROJECT_ROOT / "figure-table-provenance-register.csv"
+    provenance_path = OUTPUT_ROOT / "figure-table-provenance-register.csv"
     with provenance_path.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(
             fh,

@@ -1,12 +1,10 @@
-# Legacy scripts
+# Earlier ReportLab renderers
 
-These scripts are retained for provenance only. They generated earlier v1/v2 figure families during development and are not part of the active v1.0 reproducibility route.
-
-For the active release route, use:
+The two development scripts render the earlier v1/v2 figure families. From the repository root, with the packages in `requirements.txt` installed, run either command.
 
 ```bash
-python scripts/03_run_diagnostics.py
-python scripts/01_make_tables.py
-python scripts/05_generate_matplotlib_figures_v3.py
-python scripts/06_run_sensitivity_checks.py
+python provenance/legacy-scripts/02_generate_surfaces.py
+python provenance/legacy-scripts/04_generate_refined_figures_v2.py
 ```
+
+Both read the released structural profiles and use the DejaVu fonts distributed with Matplotlib. Their figures, numeric arrays and historical manifests are written under `local-output/legacy-figures/`. Output filenames in those manifests are relative to that directory. Source, configuration and historical table references refer to the repository root. These optional renderers produce development figures. The [full replay](../../scripts/run_all_v2.py) uses the published Matplotlib figure family.

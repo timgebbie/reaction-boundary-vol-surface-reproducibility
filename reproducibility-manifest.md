@@ -4,7 +4,7 @@ From the repository root, install the [pinned response requirements](requirement
 
 ## Paper and software provenance
 
-The scientific paper is [Angstmann and Gebbie, arXiv:2607.05011v4](https://arxiv.org/abs/2607.05011v4). The [baseline audit](docs/audits/baseline-v1.0.0.md) records integrity checks for the archived software inputs and the historical figure workflow.
+The tagged baseline used [Angstmann and Gebbie, arXiv:2607.05011v4](https://arxiv.org/abs/2607.05011v4). The current audit uses the authors’ [v3.0.5 source archive and manuscript asset hashes](figure-table-manifest.md#manuscript-provenance). The [baseline audit](docs/audits/baseline-v1.0.0.md) records integrity checks for the archived software inputs and the historical figure workflow.
 
 ## Baseline configuration
 
@@ -105,3 +105,12 @@ The [v2.0.0 source](supplementary-materials/ReactionBoundaryVolSurface-Supplemen
 | Matched kernel and its colour and monochrome figures | [Coordinate check](scripts/reproduce_kernel_figure.py) · [TikZ rendering](scripts/render_eft_flow.py) | [Cumulant and response audit](docs/audits/effective-kernel-v2.1.0.md) |
 | Operational-lag and rate-floor diagnostic | [Surface and README panels](scripts/run_effective_cumulant_surface.py) · [Independent ideal calculation](scripts/check_effective_cumulant.py) | [Positive floors](outputs/v2/effective-cumulant-surface.csv) · [Zero floor](outputs/v2/effective-cumulant-ideal.csv) · [Windows](outputs/v2/effective-cumulant-windows.csv) |
 | Comparable projected volatility | [Shared-axis renderer](scripts/render_shared_structural_surfaces.py) | [Projected grid](outputs/v2/eft-projected-volatility.csv) · [Surface figures](figures/v2/structural) |
+
+## Post-v2.1.0 scientific audit
+
+| Experiment | Entry point | Numerical record |
+|---|---|---|
+| G01 frozen crossover, finite cutoff and resolution controls | [run_frozen_accuracy.py](scripts/run_frozen_accuracy.py) | [Accuracy, resolution and independent checks](docs/audits/frozen-accuracy-G01.md) |
+| G02 common-input rate at two lags and resilience interventions | [run_effective_surface_audit.py](scripts/run_effective_surface_audit.py) | [Components, projected grid, controls and figure](docs/audits/effective-surface-G02.md) |
+| G03 linear centering controls and nonlinear moving-zero estimates | [check_increment_centering.py](scripts/check_increment_centering.py) · [run_nonlinear_estimator_audit.py](scripts/run_nonlinear_estimator_audit.py) | [Variance, slopes and paired estimates](docs/audits/nonlinear-estimator-G03.md) |
+| G04 current companion and replay | [Full runner](scripts/run_all_v2.py) · [Candidate TeX](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.2.0-candidate.tex) | [Reproducibility and provenance checks](docs/audits/reproducibility-G04.md) |

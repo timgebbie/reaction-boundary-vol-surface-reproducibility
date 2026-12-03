@@ -14,11 +14,13 @@ All paths are relative to the repository root. The full computational route is `
 | Two-lag structural comparison (G02) | `outputs/v2/eft-structural-components.csv` and `outputs/v2/eft-in-window-volatility.csv` | `scripts/run_effective_surface_audit.py` reproduces the released lag-1 grid and renders both lags on shared absolute axes. |
 | State-flow and kernel diagrams | `figures/operational-eft-flow.tex` and the two effective-kernel TikZ sources | `scripts/reproduce_kernel_figure.py` verifies kernel coordinates. `scripts/render_eft_flow.py` builds the diagram assets. |
 
+The v2.2.0 candidate companion uses the G02 comparison as Figure 19. Its Appendix C tables and numerical statements draw on the [G01–G03 calculation records](reproducibility-manifest.md#post-v210-scientific-audit). The G03 estimator audit produces tables.
+
 ## Manuscript provenance
 
 The post-v2.1.0 audit uses the supplied `arXiv-v3.0.5.zip`. Its SHA-256 is `258811109e94629bb6b4459550c3363dbcdefd42a12d2fb9255e3811d9e5f20c`. The historical arXiv identifier for the tagged calculations is [2607.05011v4](https://arxiv.org/abs/2607.05011v4). The bundle edition and arXiv version are recorded independently.
 
-These twelve supplied exports are in the manuscript bundle’s `figures/paper-square/` directory. The repository documents the corresponding structural profiles. The exact rendering recipe for these square PDFs remains unverified.
+These twelve supplied exports are in the manuscript bundle’s `figures/paper-square/` directory. The main TeX file has SHA-256 `d36ba263ed5aedea3ef3c23e1980ff38641abd4d9a92fe5c852f78c59e98af36` and the bibliography `69e1f17288ee02cf88b00103e1cf22b3f5aeb3f0a7f06dfcfa0afedf8eb32832`. Its twelve graphics inclusions resolve to the twelve files below. The flow diagram, monochrome and colour kernel plots, and the longer-lag comparison are companion figures. The repository documents the corresponding structural profiles. The exact rendering recipe for these square PDFs remains unverified.
 
 | Manuscript asset | SHA-256 of supplied bytes |
 |---|---|

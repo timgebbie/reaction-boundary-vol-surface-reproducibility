@@ -8,6 +8,10 @@ Work proceeds on `main`. Record each checkpoint by its scope, commit and evidenc
 
 An accepted, reproducible checkpoint may receive an immutable version tag after the authors review its tests, claims and limitations. Reserve GitHub releases for explicitly approved major scientific or reproducibility milestones. A major milestone may occur within a semantic minor version. Record the commit, remote tag and GitHub release as separate facts.
 
+## Post-v2.1.0 audit
+
+G01–G03 add independent comparisons, a second operational-lag surface and a nonlinear estimator study. These substantive extensions motivate the v2.2.0 candidate. The candidate supplement is the working companion on main. The v2.1.0 citation and tag identify the published baseline. G05 will assess the final archive with its release materials and complete replay before an acceptance and tagging decision.
+
 ## Evidence and configuration
 
 For changes to numerical defaults, grids, units or response regimes, record the configuration and affected outputs using the existing [configuration policy](config/CONFIGURATION-POLICY.md). For a scientific milestone, identify the exact source revision, parameters, reproduction command, measured results and limitations. Record software, supplement and archive identifiers separately.

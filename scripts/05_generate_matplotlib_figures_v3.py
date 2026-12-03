@@ -8,7 +8,6 @@ import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT_ROOT / ".deps"))
 sys.path.insert(0, str(PROJECT_ROOT))
 os.environ.setdefault("MPLCONFIGDIR", str(PROJECT_ROOT / "diagnostics" / "mpl-cache"))
 
@@ -153,8 +152,9 @@ def write_caption(profile, regime):
         "The surface subfigure shows projected local volatility in a boxed 3D axes view. "
         "The contour subfigure shows true black line contours of the same projected local-volatility "
         "surface. The state coordinate is log-moneyness `m = ln(x/x0)` and the time coordinate is "
-        "maturity `T` in years. The figure is a simulation of the reaction-boundary closure, not "
-        "an empirical calibration.\n",
+        "maturity `T` in years. At the prescribed lag the squared height is the activity "
+        "rate times the frozen structural variance rate. A pricing interpretation requires "
+        "a state-conditioned variance under the pricing measure.\n",
         encoding="utf-8",
     )
 

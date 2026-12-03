@@ -1,16 +1,16 @@
 # Reaction-boundary volatility surface reproducibility bundle
 
-Tagged baseline v2.1.0 — Effective response kernel and increment variance
+Current work on `main` · v2.2.0 candidate · Tagged scientific baseline v2.1.0
 
 Supplementary code and materials for:
 
 > Chris Angstmann and Tim Gebbie, **“Reaction-boundary variance and adjoint-consistent local-volatility projection,”** [arXiv:2607.05011v4](https://arxiv.org/abs/2607.05011v4).
 
-The post-release audit uses the [v3.0.5 manuscript provenance and figure inventory](figure-table-manifest.md#manuscript-provenance). The consolidated mathematical and computational supplement follows the frozen-boundary calculation through the translating zero, its response to liquidity reassessment and the variance of its increments. Section 16 tests the operational-scale regime map and conditional price memory. Section 8 and Appendix B connect the effective second cumulant to the three volatility surfaces and the lag–rate-floor diagnostic.
+The post-release audit uses the [v3.0.5 manuscript provenance and figure inventory](figure-table-manifest.md#manuscript-provenance). The consolidated mathematical and computational supplement follows the frozen-boundary calculation through the translating zero, its response to liquidity reassessment and the variance of its increments. Section 16 tests the operational-scale regime map and conditional price memory. Appendix C brings together the frozen-branch errors, the two-lag common-input surface and the paired nonlinear estimator study. Section 8 and Appendix B connect the effective second cumulant to the three volatility surfaces and the lag–rate-floor diagnostic.
 
-> [Current mathematical and computational supplement (v2.1.0, PDF)](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.1.0.pdf)
+> [Current computational supplement (v2.2.0 candidate, PDF)](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.2.0-candidate.pdf)
 
-This repository is a quantitative-finance reproducibility bundle. Its purpose is to show how the reaction-boundary variance construction generates projected local-volatility surface shapes from liquidity, resilience, and response terms. The code is included so that the figures, tables, diagnostics, and sensitivity checks can be regenerated from the same parameter profiles used in the supplementary materials. This is slightly over-engineered so that it can be easily extended for more sophisticated simulation and calibration work if required. 
+The principal observable is the finite-resolution second cumulant of the reaction boundary in operational time. The structural surfaces multiply a prescribed activity by an operational variance rate and display its square root. Interpreting that quantity as a local pricing volatility requires a state-conditioned law under the pricing measure and a clock projection consistent with the forward and backward equations.
 
 ## Key figure: the operational-scale regime map
 
@@ -103,9 +103,11 @@ Both pairs show the **frozen** boundary at a prescribed operational resolution. 
 
 **Same book at a longer observation lag.** At lag 100 the collective channel supplies 88.85–93.26% of the rate and the local full variance exponent is 0.931–0.970. At fixed dimensionless feedback, mobility and floor, resilience sensitivity turns positive across this window. Holding their physical values fixed gives a small negative elasticity. The paired comparison uses a common 0.2–1.6 volatility axis so that both lags are visible. [Two-lag figure](figures/v2/structural/eft-lag-comparison.pdf) · [G02 supplement and controls](docs/audits/effective-surface-G02.md)
 
-## Current situation: v2.1.0 on main
+## Scientific evidence on main
 
 The v2.1.0 supplement compares three volatility surfaces on common axes. Figure 4 tests how long the underlying common-input variance rate stays approximately constant at positive reassessment-rate floors. The v2.0.1 portability patch supplies the pinned numerical environment and complete replay command.
+
+The nonlinear moving-zero audit reproduced the historical four-path calculation and compared three centering methods on matched trajectories. With 12 paths and 2,048 post-burn-in time units, all six low-floor cases give point slopes of 0.921–1.063 across lags 32–320 after independent-path centering. The uncertainty intervals leave full-decade nonlinear scaling unresolved. The two raised-floor controls give point slopes of 1.179–1.394. [G03 methods, uncertainty and paired refinements](docs/audits/nonlinear-estimator-G03.md)
 
 **Evidence inventory**
 
@@ -143,7 +145,7 @@ The v2.1.0 supplement compares three volatility surfaces on common axes. Figure 
 The frozen branches describe one Abel response. The collective branch adds a
 neutral translation and prescribed reassessment spectrum. Appendices A and B
 derive its ideal balance and calculate the signed cross contribution for a
-candidate common-input kernel. [Supplement kernel figure in colour](figures/effective-kernel-comparison-colour.pdf) · [Target-paper figure in monochrome](figures/effective-kernel-comparison.pdf) · [Appendix figure code](scripts/reproduce_kernel_figure.py) · [Calculation and replay checks](docs/audits/effective-kernel-v2.1.0.md)
+candidate common-input kernel. [Supplement kernel figure in colour](figures/effective-kernel-comparison-colour.pdf) · [Companion kernel figure in monochrome](figures/effective-kernel-comparison.pdf) · [Appendix figure code](scripts/reproduce_kernel_figure.py) · [Calculation and replay checks](docs/audits/effective-kernel-v2.1.0.md)
 
 ### Beyond v2.0.0: an effective field theory from bid and ask liquidity
 
@@ -197,13 +199,11 @@ The historical Windows author run used Python 3.13.9. The November replay and v1
 ```bash
 git clone https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility.git
 cd reaction-boundary-vol-surface-reproducibility
-# Reproduce the tagged scientific baseline.
-git checkout v2.1.0
+# Current G01–G04 audit and candidate supplement.
+git switch main
 ```
 
-The nonlinear moving-zero audit reproduced the historical four-path calculation and compared three centering methods on matched trajectories. With 12 paths and 2,048 post-burn-in time units, all six low-floor cases give point slopes of 0.921–1.063 across lags 32–320 after independent-path centering. The uncertainty intervals leave full-decade nonlinear scaling unresolved. The two raised-floor controls give point slopes of 1.179–1.394. [G03 methods, uncertainty and paired refinements](docs/audits/nonlinear-estimator-G03.md)
-
-The G01–G03 extensions are on `main`. Use `git switch main` to include the frozen accuracy tables, effective-surface comparison and nonlinear estimator audit in the full replay.
+A source ZIP can be extracted and used directly. To replay the historical baseline in a Git clone, select `git switch --detach v2.1.0` before running the same entry point.
 
 The scientific source used for the historical v2.0.0 replay is pinned at [`a3c4eab`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/commit/a3c4eab3290c4de4ea36e0eb7476bc0aa8d6ce4e). Its accepted companion is pinned at [`8aee853`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/tree/8aee853482fced712fbe543a2093f2449e4ad603). For the v2.0.0 source and companion, use tag `v2.0.0` or the versioned release bundle. For the accepted v1.7.0 calculation, use commit `f83f8690c45505b5f73cbc9a2a707dc88d0faf32`. For the original published surfaces alone, use the same repository at tag `v1.0.0`.
 
@@ -235,18 +235,13 @@ On macOS/Linux:
 source .venv/bin/activate
 ```
 
-Then install the requirements:
-
-```bash
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-For the finite-cutoff comparison and the extension tests, install the additional response requirements in the same environment:
+Install the pinned Python dependencies for the full workflow. This file includes the historical figure requirements.
 
 ```bash
 python -m pip install -r requirements-response.txt
 ```
+
+The numerical replay uses NumPy, SciPy, Matplotlib and Pillow. ReportLab supports the archived renderers. For the full graphics and document build, install Inkscape, Poppler (`pdftoppm`) and a TeX distribution with `pdflatex`, `latexmk`, the standalone class, TikZ and PGFPlots. The December audit used Linux and Python 3.12.16. The historical Windows run covered the v1 route.
 
 ## Reproducing the accepted outputs
 
@@ -286,23 +281,13 @@ The historical route regenerates or checks the following outputs.
 
 ### Individual v2 calculations
 
+The [full runner](scripts/run_all_v2.py) lists the stages in dependency order and sets the BLAS thread limits on all platforms. To repeat the accepted audit calculations individually using the tracked prerequisite tables, run the following from the repository root.
+
 ```bash
-python -W error -m unittest discover -s tests -v
-python -W error scripts/run_frozen_response.py
-python -W error scripts/run_translating_front.py
-python -W error scripts/run_liquidity_feedback.py
-python -W error scripts/run_response_balance.py
-python -W error scripts/run_root_variance.py
-python -W error scripts/run_phase_shape.py
-python -W error scripts/run_nonlinear_field.py
-python -W error scripts/check_nonlinear_speed.py
+python -W error scripts/run_frozen_accuracy.py
+python -W error scripts/run_effective_surface_audit.py
 python -W error scripts/check_increment_centering.py
 python -W error scripts/run_nonlinear_estimator_audit.py
-OPENBLAS_NUM_THREADS=1 python -W error scripts/run_scale_window.py
-OPENBLAS_NUM_THREADS=1 python -W error scripts/run_matched_refinement.py
-python -W error scripts/check_effective_cumulant.py
-python -W error scripts/run_effective_cumulant_surface.py
-python -W error scripts/render_shared_structural_surfaces.py
 ```
 
 | Output | Location | Format | Acceptance criterion |
@@ -329,6 +314,7 @@ The same commands regenerate the derived files in place. Use the reference check
 | Check category | Command or evidence record | Result |
 |---|---|---|
 | Environment and dependencies | [Baseline replay](docs/audits/baseline-v1.0.0.md) · [Finite-cutoff run](docs/audits/frozen-response-v1.1.0.md) | Recorded on 22 November 2026. |
+| Current audit on main | [G04 replay and provenance](docs/audits/reproducibility-G04.md) | 39 scientific tests, including the G01–G03 regressions. |
 | v2.1.0 replay | [Full workflow](scripts/run_all_v2.py) · [Cumulant checks](docs/audits/effective-kernel-v2.1.0.md) | 34 scientific tests plus the historical diagnostics, sensitivity checks, effective-kernel quadratures, figure generation and supplement build. |
 | v2.0.0-rc.1 replay | [Numerical and rendering comparisons](docs/audits/release-candidate-v2.0.0-rc.1.md) | 33 scientific tests, 42 baseline diagnostics and 19 sensitivity checks passed. All 33 companion pages matched in rendered pixels and extracted text. |
 | Unit and scientific regression | v1.7.0 scientific suite | All 29 tests passed with warnings treated as errors, including checks of root interpolation, fractional lag increments and spectral normalisation. |
@@ -365,11 +351,12 @@ Development proceeds on `main`. Accepted checkpoints can receive immutable versi
 
 | Version | Repository status | Source and evidence |
 |---|---|---|
+| v2.2.0 candidate | G01–G03 accepted on `main`. G04 ready for review. | [Accuracy](docs/audits/frozen-accuracy-G01.md) · [Common-input surface](docs/audits/effective-surface-G02.md) · [Nonlinear estimator](docs/audits/nonlinear-estimator-G03.md) · [Reproducibility](docs/audits/reproducibility-G04.md) |
 | v2.1.0 | Immutable tag at [`deb1295`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/tree/v2.1.0) | [`65ecd56`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/commit/65ecd56dbcbdd6419a1ae3f5e05a222008a164cf) (Figure 4) · [Scientific checks](docs/audits/effective-kernel-v2.1.0.md) |
 | v2.0.1 | Portability patch on `main`; untagged | [`75d9567`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/commit/75d95672dc518978774eb7ed2eb49b765bec3d6f) · [Finite-cutoff implementation](functions/frozen_response.py) |
 | v2.0.0 | Immutable tag and published GitHub release | [GitHub release](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/releases/tag/v2.0.0) · [`a6ea1f7`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/commit/a6ea1f7f8d7de88afea2ed06475fc4f634e25338) · [Release notes](RELEASE-NOTES-v2.0.0.md) |
 | v2.0.0-rc.1 | Replay checkpoint preceding the milestone | [`4e7c1f3`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/commit/4e7c1f3ca4c7ce49d566725de3437ef350fc7c3c) · [Replay record](docs/audits/release-candidate-v2.0.0-rc.1.md) |
-| v1.0.1–v1.9.0 | Untagged preservation and scientific checkpoints | [Checkpoint evidence](#current-situation-v210-on-main) · [Versioned source map](reproducibility-manifest.md) |
+| v1.0.1–v1.9.0 | Untagged preservation and scientific checkpoints | [Checkpoint evidence](#scientific-evidence-on-main) · [Versioned source map](reproducibility-manifest.md) |
 | v1.0.0 | Tagged baseline and published software release | [`ee37d99`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/commit/ee37d994b72b64395560de1126531bb259c1f794) · [GitHub release](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/releases/tag/v1.0.0) · [Software deposit](https://doi.org/10.25375/uct.32936867) |
 
 The supplement, the paper revision and the deposited archive retain their own identifiers. [Hosted releases](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/releases)
@@ -404,7 +391,8 @@ Gebbie, Tim and Angstmann, Chris (2026). *Reaction-boundary volatility surface r
 | Item | Value |
 |---|---|
 | Associated paper | [arXiv:2607.05011v4](https://arxiv.org/abs/2607.05011v4) |
-| Current companion v2.1.0 | [PDF](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.1.0.pdf) · [TeX](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.1.0.tex) |
+| Current candidate companion | [PDF](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.2.0-candidate.pdf) · [TeX](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.2.0-candidate.tex) |
+| Tagged companion v2.1.0 | [PDF](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.1.0.pdf) · [TeX](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v2.1.0.tex) |
 | Historical supplement v0.1 | [ReactionBoundaryVolSurface-Supplement-v0.1.pdf](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v0.1.pdf) |
 | Translating-front supplement v1.2.0 | [PDF](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v1.2.0.pdf) · [TeX](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v1.2.0.tex) |
 | Causal reassessment supplement v1.3.0 | [PDF](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v1.3.0.pdf) · [TeX](supplementary-materials/ReactionBoundaryVolSurface-Supplement-v1.3.0.tex) |
@@ -445,4 +433,4 @@ The frozen variance, neutral translation mode and causal response provide the su
 | Accepted evidence | Historical surface replay, independent frozen-variance comparison, translating spectrum and aligned-root residual, independent causal-response and shell-reduction checks, the matched and offset balance measurements, and the independent moving-zero variance. The signed phase–shape decomposition agrees with the cross-spectral comparison. See the version table. |
 | Unresolved issues | Historical archive reconciliation and the derivation of effective liquidity feedback from physical kinetics. |
 | Precision of controls | Three response and four primary offset variance classifications remain inconclusive. These classifications are retained in v2.0.0. |
-| Next gate | G02 accepted. The G03 nonlinear estimator audit is ready for review before G04 documentation and provenance reconciliation. |
+| Next gate | G03 accepted. G04 documentation, provenance and portability checks are ready for review. G05 covers the release archive and tagging decision. |
