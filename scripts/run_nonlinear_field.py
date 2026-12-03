@@ -17,13 +17,16 @@ DESIGNS={"base":(12,.2,.25,32),"space":(12,.1,.25,32),"time":(12,.2,.125,32),
 CASES=[("aligned",0.,1e-7),("narrow",.2,1e-7),("broad",-.2,1e-7),("floor",.2,.02)]
 
 
-def input_path(gamma,rep):
+def input_path(gamma,rep, *, duration=1280):
     h=.25;n=16384
+    samples = 4*duration + 1
+    if not isinstance(duration, int) or not 1 <= samples <= n:
+        raise ValueError("Require an integer duration within one FFT period")
     omega=2*np.pi*np.fft.rfftfreq(n,h)
     coeff=np.fft.rfft(np.random.default_rng([1700,round(100*gamma),rep]).standard_normal(n))
     coeff[1:-1]*=(2*np.sin(omega[1:-1]*h/2)/h)**((gamma-1)/2)
     coeff[[0,-1]]=0
-    return .1*np.fft.irfft(coeff,n=n)[:5121]/np.sqrt(h)
+    return .1*np.fft.irfft(coeff,n=n)[:samples]/np.sqrt(h)
 
 
 def increment_stats(path,lags):

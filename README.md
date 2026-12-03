@@ -201,7 +201,9 @@ cd reaction-boundary-vol-surface-reproducibility
 git checkout v2.1.0
 ```
 
-The G01 and G02 extensions are on `main`. Use `git switch main` to include the frozen accuracy tables and effective-surface comparison in the full replay.
+The nonlinear moving-zero audit reproduced the historical four-path calculation and compared three centering methods on matched trajectories. With 12 paths and 2,048 post-burn-in time units, all six low-floor cases give point slopes of 0.921–1.063 across lags 32–320 after independent-path centering. The uncertainty intervals leave full-decade nonlinear scaling unresolved. The two raised-floor controls give point slopes of 1.179–1.394. [G03 methods, uncertainty and paired refinements](docs/audits/nonlinear-estimator-G03.md)
+
+The G01–G03 extensions are on `main`. Use `git switch main` to include the frozen accuracy tables, effective-surface comparison and nonlinear estimator audit in the full replay.
 
 The scientific source used for the historical v2.0.0 replay is pinned at [`a3c4eab`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/commit/a3c4eab3290c4de4ea36e0eb7476bc0aa8d6ce4e). Its accepted companion is pinned at [`8aee853`](https://github.com/timgebbie/reaction-boundary-vol-surface-reproducibility/tree/8aee853482fced712fbe543a2093f2449e4ad603). For the v2.0.0 source and companion, use tag `v2.0.0` or the versioned release bundle. For the accepted v1.7.0 calculation, use commit `f83f8690c45505b5f73cbc9a2a707dc88d0faf32`. For the original published surfaces alone, use the same repository at tag `v1.0.0`.
 
@@ -294,6 +296,8 @@ python -W error scripts/run_root_variance.py
 python -W error scripts/run_phase_shape.py
 python -W error scripts/run_nonlinear_field.py
 python -W error scripts/check_nonlinear_speed.py
+python -W error scripts/check_increment_centering.py
+python -W error scripts/run_nonlinear_estimator_audit.py
 OPENBLAS_NUM_THREADS=1 python -W error scripts/run_scale_window.py
 OPENBLAS_NUM_THREADS=1 python -W error scripts/run_matched_refinement.py
 python -W error scripts/check_effective_cumulant.py
@@ -441,4 +445,4 @@ The frozen variance, neutral translation mode and causal response provide the su
 | Accepted evidence | Historical surface replay, independent frozen-variance comparison, translating spectrum and aligned-root residual, independent causal-response and shell-reduction checks, the matched and offset balance measurements, and the independent moving-zero variance. The signed phase–shape decomposition agrees with the cross-spectral comparison. See the version table. |
 | Unresolved issues | Historical archive reconciliation and the derivation of effective liquidity feedback from physical kinetics. |
 | Precision of controls | Three response and four primary offset variance classifications remain inconclusive. These classifications are retained in v2.0.0. |
-| Next gate | G01 accepted. The G02 structural comparison and conditional resilience tests are ready for review. |
+| Next gate | G02 accepted. The G03 nonlinear estimator audit is ready for review before G04 documentation and provenance reconciliation. |
